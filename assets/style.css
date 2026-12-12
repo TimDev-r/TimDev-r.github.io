@@ -349,6 +349,7 @@ a { color: inherit; }
 }
 .card-lang[data-lang="Python"]::before          { background: #4B8BBE; }
 .card-lang[data-lang="Jupyter Notebook"]::before { background: #DA5B0B; }
+.card-lang[data-lang="WebGL"]::before            { background: var(--accent); }
 
 .card-arrow {
   font-size: 1rem; color: var(--text-3);
