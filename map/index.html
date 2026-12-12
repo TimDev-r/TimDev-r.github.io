@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First realistic 3D map — Timur Ibragimov</title>
+<meta name="description" content="A photo-realistic 3D Gaussian splat reconstructed from a phone recording, rendered live in your browser with WebGL2.">
+<meta name="theme-color" content="#0a0c0f">
+<style>
+  :root { --bg:#0a0c0f; --surface:#12161c; --line:#222a34; --text:#e7edf4; --text-2:#a6b2c0; --text-3:#6f7d8c; --accent:#5ee6c0;
+          --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+          --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:var(--sans); overflow:hidden; -webkit-font-smoothing:antialiased; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block; }
+  canvas:active { cursor:grabbing; }
+  .bar { position:fixed; left:0; right:0; top:0; display:flex; align-items:center; gap:14px; padding:14px max(18px, env(safe-area-inset-left));
+         background:linear-gradient(var(--bg), rgba(10,12,15,0)); pointer-events:none; }
+  .bar > * { pointer-events:auto; }
+  .back { color:var(--text-2); text-decoration:none; font-size:.9rem; }
+  .back:hover { color:var(--accent); }
+  h1 { font-size:1rem; font-weight:600; margin:0; letter-spacing:-.01em; }
+  .meta { font-family:var(--mono); font-size:.75rem; color:var(--text-3); margin-left:auto; }
+  .panel { position:fixed; left:max(18px, env(safe-area-inset-left)); bottom:max(18px, env(safe-area-inset-bottom)); max-width:380px;
+           background:rgba(18,22,28,.88); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:.84rem; line-height:1.55;
+           color:var(--text-2); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .panel p { margin:0 0 8px; }
+  .panel strong { color:var(--text); font-weight:600; }
+  .panel .hint { font-family:var(--mono); font-size:.72rem; color:var(--text-3); margin:0; }
+  .btns { display:flex; gap:8px; margin:10px 0; flex-wrap:wrap; }
+  button { font:inherit; font-size:.8rem; color:var(--text); background:#171c23; border:1px solid var(--line); border-radius:8px; padding:6px 11px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  .panel > p:first-of-type { padding-right:14px; }
+  .x { position:absolute; top:6px; right:8px; background:none; border:none; color:var(--text-3); padding:4px 6px; font-size:1rem; }
+  .loading { position:fixed; inset:0; display:grid; place-items:center; font-family:var(--mono); font-size:.85rem; color:var(--text-3); pointer-events:none; }
+  @media (max-width:600px) { .meta { display:none; } .panel { right:max(18px, env(safe-area-inset-right)); max-width:none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="loading" id="loading">Loading 3D map…</div>
+
+<header class="bar">
+  <a class="back" href="/">← timdev-r.github.io</a>
+  <h1>First realistic 3D map</h1>
+  <span class="meta" id="meta"></span>
+</header>
+
+<aside class="panel" id="panel">
+  <button class="x" id="close" aria-label="Hide info">×</button>
+  <p><strong>A real place, rebuilt as 3D Gaussians.</strong> Recorded with a single moving camera, tracked into a live voxel map, then
+     refined with COLMAP and trained into a Gaussian splat with OpenSplat. Part of my JKU Racing work on synthetic data for
+     Formula Student autonomous driving.</p>
+  <div class="btns">
+    <button id="camView">Camera view</button>
+    <button id="fly">Fly the path</button>
+    <button id="spin">Auto-rotate</button>
+  </div>
+  <p class="hint">drag: orbit · right-drag / two fingers: pan · scroll / pinch: zoom</p>
+</aside>
+
+<script>
+'use strict';
+(async function () {
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true });
+const loading = document.getElementById('loading');
+if (!gl) { loading.textContent = 'This viewer needs WebGL2.'; return; }
+
+// ---------- math ----------
+const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], add = (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+const mul = (a, s) => [a[0]*s, a[1]*s, a[2]*s], dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const norm = a => mul(a, 1 / (Math.hypot(...a) || 1));
+function lookAt(e, t, u) {
+  const f = norm(sub(t, e)), s = norm(cross(f, u)), v = cross(s, f);
+  return [s[0], v[0], -f[0], 0, s[1], v[1], -f[1], 0, s[2], v[2], -f[2], 0, -dot(s, e), -dot(v, e), dot(f, e), 1];
+}
+function persp(fy, asp, n, f) { const t = 1 / Math.tan(fy / 2); return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0]; }
+
+// ---------- shaders: each Gaussian's 3D covariance is projected to a screen ellipse (EWA), drawn back to front ----------
+const VS = `#version 300 es
+precision highp float;
+in vec2 quad; in vec3 ctr; in vec4 col; in vec3 ca; in vec3 cb;
+uniform mat4 V, P; uniform vec2 foc, vp;
+out vec4 vC; out vec2 vP;
+void main(){
+  vec4 t = V * vec4(ctr, 1.); float z = -t.z; if (z < 0.05) { gl_Position = vec4(0, 0, 2, 1); return; }
+  vec4 c = P * t; float lim = 1.3 * c.w; if (abs(c.x) > lim || abs(c.y) > lim) { gl_Position = vec4(0, 0, 2, 1); return; }
+  mat3 W = mat3(V); W[0].z = -W[0].z; W[1].z = -W[1].z; W[2].z = -W[2].z;
+  mat3 Sg = mat3(ca.x, ca.y, ca.z, ca.y, cb.x, cb.y, ca.z, cb.y, cb.z);
+  mat3 J = mat3(foc.x / z, 0., 0., 0., foc.y / z, 0., -foc.x * t.x / (z * z), -foc.y * t.y / (z * z), 0.);
+  mat3 T = J * W; mat3 c2 = T * Sg * transpose(T);
+  float a = c2[0][0] + .3, b = c2[0][1], d = c2[1][1] + .3; float mid = .5 * (a + d), r = length(vec2(.5 * (a - d), b));
+  float l1 = mid + r, l2 = max(mid - r, .1);
+  vec2 dv = normalize(vec2(b, l1 - a)); vec2 M = min(sqrt(2. * l1), 1024.) * dv, m = min(sqrt(2. * l2), 1024.) * vec2(dv.y, -dv.x);
+  vC = col; vP = quad; vec2 ndc = c.xy / c.w;
+  gl_Position = vec4(ndc + quad.x * M / vp * 2. + quad.y * m / vp * 2., c.z / c.w, 1.);
+}`;
+const FS = `#version 300 es
+precision highp float; in vec4 vC; in vec2 vP; out vec4 o;
+void main(){ float A = -dot(vP, vP); if (A < -4.) discard; float B = exp(A) * vC.a; if (B < 1. / 255.) discard; o = vec4(vC.rgb * B, B); }`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+const U = {}; for (const k of ['V', 'P', 'foc', 'vp']) U[k] = gl.getUniformLocation(prog, k);
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+let b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-2,-2, 2,-2, 2,2, -2,2]), gl.STATIC_DRAW);
+let l = gl.getAttribLocation(prog, 'quad'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+const bufs = {};
+for (const [nm, k, ty, nz] of [['ctr', 3, gl.FLOAT, false], ['col', 4, gl.UNSIGNED_BYTE, true], ['ca', 3, gl.FLOAT, false], ['cb', 3, gl.FLOAT, false]]) {
+  b = gl.createBuffer(); bufs[nm] = b; gl.bindBuffer(gl.ARRAY_BUFFER, b); l = gl.getAttribLocation(prog, nm);
+  gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, ty, nz, 0, 0); gl.vertexAttribDivisor(l, 1);
+}
+b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0,1,2, 0,2,3]), gl.STATIC_DRAW);
+gl.bindVertexArray(null);
+
+// ---------- load ----------
+let meta, ab;
+try {
+  const [rm, rs] = await Promise.all([fetch('first-map.json'), fetch('first-map.splat')]);
+  if (!rm.ok || !rs.ok) throw new Error('HTTP ' + (rm.ok ? rs.status : rm.status));
+  meta = await rm.json(); ab = await rs.arrayBuffer();
+} catch (e) { loading.textContent = 'Could not load the map (' + e.message + ')'; return; }
+const n = ab.byteLength / 32 | 0, f32 = new Float32Array(ab), u8 = new Uint8Array(ab);
+const pos = new Float32Array(n * 3), colr = new Uint8Array(n * 4), cova = new Float32Array(n * 3), covb = new Float32Array(n * 3);
+for (let i = 0; i < n; i++) {     // 32 bytes: xyz f32, scale f32 x3, rgba u8, quaternion u8 (wxyz)
+  const o = i * 8; pos[i*3] = f32[o]; pos[i*3+1] = f32[o+1]; pos[i*3+2] = f32[o+2];
+  const sx = f32[o+3], sy = f32[o+4], sz = f32[o+5];
+  for (let k = 0; k < 4; k++) colr[i*4+k] = u8[i*32+24+k];
+  let w = (u8[i*32+28] - 128) / 128, x = (u8[i*32+29] - 128) / 128, y = (u8[i*32+30] - 128) / 128, z = (u8[i*32+31] - 128) / 128;
+  const L = Math.hypot(w, x, y, z) || 1; w /= L; x /= L; y /= L; z /= L;
+  const R = [1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y), 2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x), 2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)];
+  const M = [R[0]*sx, R[1]*sy, R[2]*sz, R[3]*sx, R[4]*sy, R[5]*sz, R[6]*sx, R[7]*sy, R[8]*sz];
+  cova[i*3] = M[0]*M[0]+M[1]*M[1]+M[2]*M[2]; cova[i*3+1] = M[0]*M[3]+M[1]*M[4]+M[2]*M[5]; cova[i*3+2] = M[0]*M[6]+M[1]*M[7]+M[2]*M[8];
+  covb[i*3] = M[3]*M[3]+M[4]*M[4]+M[5]*M[5]; covb[i*3+1] = M[3]*M[6]+M[4]*M[7]+M[5]*M[8]; covb[i*3+2] = M[6]*M[6]+M[7]*M[7]+M[8]*M[8];
+}
+document.getElementById('meta').textContent = n.toLocaleString() + ' Gaussians · ' + (ab.byteLength / 1e6).toFixed(1) + ' MB';
+loading.remove();
+
+// ---------- depth sort (16-bit counting sort along the view direction) ----------
+const O = { P: new Float32Array(n*3), C: new Uint8Array(n*4), A: new Float32Array(n*3), B: new Float32Array(n*3) };
+const dep = new Int32Array(n), idx = new Uint32Array(n), cnt = new Uint32Array(65536);
+let lastSort = null;
+function sortUpload(vd, eye) {
+  let mn = 1e9, mx = -1e9;
+  for (let i = 0; i < n; i++) { const q = ((pos[i*3]-eye[0])*vd[0] + (pos[i*3+1]-eye[1])*vd[1] + (pos[i*3+2]-eye[2])*vd[2]) * 4096 | 0; dep[i] = q; if (q < mn) mn = q; if (q > mx) mx = q; }
+  const sc = 65535 / Math.max(1, mx - mn); cnt.fill(0);
+  for (let i = 0; i < n; i++) { dep[i] = 65535 - ((dep[i] - mn) * sc | 0); cnt[dep[i]]++; }
+  for (let i = 1; i < 65536; i++) cnt[i] += cnt[i-1];
+  for (let i = n - 1; i >= 0; i--) idx[--cnt[dep[i]]] = i;
+  for (let j = 0; j < n; j++) { const i = idx[j];
+    O.P[j*3] = pos[i*3]; O.P[j*3+1] = pos[i*3+1]; O.P[j*3+2] = pos[i*3+2];
+    O.A[j*3] = cova[i*3]; O.A[j*3+1] = cova[i*3+1]; O.A[j*3+2] = cova[i*3+2];
+    O.B[j*3] = covb[i*3]; O.B[j*3+1] = covb[i*3+1]; O.B[j*3+2] = covb[i*3+2];
+    O.C[j*4] = colr[i*4]; O.C[j*4+1] = colr[i*4+1]; O.C[j*4+2] = colr[i*4+2]; O.C[j*4+3] = colr[i*4+3]; }
+  for (const [nm, a] of [['ctr', O.P], ['col', O.C], ['ca', O.A], ['cb', O.B]]) { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[nm]); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW); }
+  lastSort = [vd, eye];
+}
+
+// ---------- camera: orbit around a target, with world "up" from the recorded camera path ----------
+const UP = norm(meta.up), R0 = meta.radius;
+let e1 = norm(cross(UP, Math.abs(UP[0]) < 0.9 ? [1, 0, 0] : [0, 0, 1])); const e2 = cross(UP, e1);
+const cam = { target: meta.center.slice(), yaw: 0, pitch: 0, dist: R0 };
+function setFrom(eye, target) {
+  const d = sub(eye, target), r = Math.hypot(...d) || 1;
+  cam.target = target.slice(); cam.dist = r; cam.pitch = Math.asin(Math.max(-1, Math.min(1, dot(d, UP) / r)));
+  cam.yaw = Math.atan2(dot(d, e2), dot(d, e1)); dirty = true;
+}
+function eyePos() {
+  const cp = Math.cos(cam.pitch);
+  return add(cam.target, mul(add(add(mul(e1, cp * Math.cos(cam.yaw)), mul(e2, cp * Math.sin(cam.yaw))), mul(UP, Math.sin(cam.pitch))), cam.dist));
+}
+function cameraView() {      // from where the recording started, looking along the camera
+  const T = meta.traj; if (!T || T.length < 2) return setFrom(add(meta.center, mul(e1, R0)), meta.center);
+  const e = T[0], k = Math.min(T.length - 1, 6); let fwd = sub(T[k], e);
+  fwd = sub(fwd, mul(UP, dot(fwd, UP)));
+  if (Math.hypot(...fwd) < 1e-3) fwd = sub(meta.center, e);
+  setFrom(e, add(e, mul(norm(fwd), 1.5)));
+}
+// fly along the recorded camera path (smoothed), where the splat looks its best
+const path = (meta.traj || []).map((p, i, T) => { let a = [0, 0, 0], k = 0;
+  for (let j = Math.max(0, i - 3); j <= Math.min(T.length - 1, i + 3); j++) { a = add(a, T[j]); k++; } return mul(a, 1 / k); });
+const segLen = [0]; for (let i = 1; i < path.length; i++) segLen.push(segLen[i-1] + Math.hypot(...sub(path[i], path[i-1])));
+function along(s) {
+  s = Math.max(0, Math.min(segLen[segLen.length - 1], s)); let i = 1; while (i < path.length - 1 && segLen[i] < s) i++;
+  const t = (s - segLen[i-1]) / Math.max(1e-6, segLen[i] - segLen[i-1]); return add(path[i-1], mul(sub(path[i], path[i-1]), t));
+}
+let fly = null;
+function flyStep(dt) {
+  fly.s += dt * 0.9; const end = segLen[segLen.length - 1];
+  if (fly.s >= end) { fly = null; flyBtn.classList.remove('on'); return; }
+  const e = along(fly.s); let f = sub(along(fly.s + 1.2), e); f = sub(f, mul(UP, dot(f, UP)));
+  if (Math.hypot(...f) > 1e-3) setFrom(e, add(e, mul(norm(f), 1.5)));
+}
+let dirty = true, spin = false;
+cameraView();
+
+// ---------- input ----------
+const ptrs = new Map(); let pinch0 = 0;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, btn: e.button, shift: e.shiftKey }); pinch0 = 0; });
+const endPtr = e => { ptrs.delete(e.pointerId); pinch0 = 0; };
+canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
+function pan(dx, dy) {
+  const eye = eyePos(), f = norm(sub(cam.target, eye)), s = norm(cross(f, UP)), v = cross(s, f);
+  const k = cam.dist * 2 * Math.tan(fovy / 2) / canvas.clientHeight;
+  cam.target = add(cam.target, add(mul(s, -dx * k), mul(v, dy * k)));
+}
+canvas.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (ptrs.size === 2) {
+    const [a, c] = [...ptrs.values()], d = Math.hypot(a.x - c.x, a.y - c.y);
+    if (pinch0) cam.dist = Math.max(0.2, Math.min(R0 * 6, cam.dist * pinch0 / d));
+    pinch0 = d; pan(dx / 2, dy / 2);
+  } else if (p.btn === 2 || p.shift) pan(dx, dy);
+  else { cam.yaw -= dx * 0.005; cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy * 0.005)); }
+  spin = false; spinBtn.classList.remove('on'); fly = null; flyBtn.classList.remove('on'); dirty = true;
+});
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.max(0.2, Math.min(R0 * 6, cam.dist * Math.exp(e.deltaY * 0.0012))); fly = null; flyBtn.classList.remove('on'); dirty = true; }, { passive: false });
+const spinBtn = document.getElementById('spin'), flyBtn = document.getElementById('fly');
+document.getElementById('camView').onclick = () => { fly = null; flyBtn.classList.remove('on'); cameraView(); };
+flyBtn.onclick = () => { if (fly || path.length < 2) { fly = null; flyBtn.classList.remove('on'); return; }
+  spin = false; spinBtn.classList.remove('on'); fly = { s: 0 }; flyBtn.classList.add('on'); };
+spinBtn.onclick = () => { spin = !spin; fly = null; flyBtn.classList.remove('on'); spinBtn.classList.toggle('on', spin); dirty = true; };
+document.getElementById('close').onclick = () => document.getElementById('panel').remove();
+
+// ---------- render ----------
+const fovy = 60 * Math.PI / 180;
+let tPrev = 0;
+function frame(now) {
+  const dt = tPrev ? Math.min(0.1, (now - tPrev) / 1000) : 0; tPrev = now;
+  if (fly) flyStep(dt);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = true; }
+  if (spin) { cam.yaw += dt * 0.25; dirty = true; }
+  if (dirty) {
+    dirty = false;
+    const eye = eyePos(), vd = norm(sub(cam.target, eye));
+    if (!lastSort || dot(vd, lastSort[0]) < 0.995 || Math.hypot(...sub(eye, lastSort[1])) > 0.03 * R0) sortUpload(vd, eye);
+    gl.viewport(0, 0, w, h); gl.clearColor(0.039, 0.047, 0.059, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(U.V, false, lookAt(eye, cam.target, UP));
+    gl.uniformMatrix4fv(U.P, false, persp(fovy, w / h, 0.05, R0 * 20));
+    const fy = h / 2 / Math.tan(fovy / 2); gl.uniform2f(U.foc, fy, fy); gl.uniform2f(U.vp, w, h);
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindVertexArray(vao); gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, n); gl.bindVertexArray(null);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
