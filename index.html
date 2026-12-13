@@ -1,641 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timur Ibragimov — AI, Computer Vision &amp; Robotics</title>
-<meta name="description" content="Timur Ibragimov is an AI engineer and M.Sc. student at JKU in Linz, Austria. He works on computer vision, autonomous robotics, ROS 2, and GPU-accelerated systems.">
-<meta name="author" content="Timur Ibragimov">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Timur Ibragimov — AI, Computer Vision &amp; Robotics">
-<meta property="og:description" content="Computer vision, autonomous robotics, ROS 2, and GPU-accelerated systems. M.Sc. student at JKU, Linz, Austria.">
-<meta property="og:url" content="https://timdev-r.github.io/">
-<meta property="og:image" content="https://timdev-r.github.io/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Timur Ibragimov — AI, Computer Vision and Robotics Engineer, Linz, Austria">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://timdev-r.github.io/assets/og.png">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Ctext x='50' y='68' font-family='ui-monospace,monospace' font-size='52' font-weight='700' fill='%235ee6c0' text-anchor='middle'%3ETI%3C/text%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-
-<link rel="stylesheet" href="assets/style.css?v=20261212">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Timur Ibragimov — AI, Vision & Robotics</title>
+  <meta name="description" content="AI engineer and JKU M.Sc. student building computer vision, robotics, and AI-powered products. Based in Linz, Austria; open to relocation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Timur Ibragimov — AI, Vision & Robotics">
+  <meta property="og:description" content="Computer vision, robotics, and AI-powered products. Explore interactive work from JKU Racing, Roam.lol, and Infineon.">
+  <meta property="og:url" content="https://timdev-r.github.io/">
+  <meta property="og:image" content="https://timdev-r.github.io/assets/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101114'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='52' font-weight='700' fill='%23c9ff57' text-anchor='middle'%3ETI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261213d">
 </head>
 <body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="grain" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">TI</span><span class="brand-name">Timur Ibragimov</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#demo">Demo</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Timur Ibragimov home"><span class="brand-dot">T</span><span>Timur Ibragimov</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#experience">Work</a><a href="#experiments">AI experiments</a><a href="#about">About</a>
     </nav>
-  </div>
-</header>
+    <a class="nav-contact" href="mailto:frankcastle689@gmail.com">Say hello <span>↗</span></a>
+  </header>
 
-<main id="main">
-
-  <!-- ───────────────────────── HERO ───────────────────────── -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow reveal">Linz, Austria · M.Sc. AI at JKU · Work authorization: Austria &amp; EU</p>
-      <h1 class="reveal">Timur<br>Ibragimov</h1>
-      <p class="lede reveal">
-        I’m an AI engineer and M.Sc. student at JKU, focused on <em>computer vision and robotics</em>.
-        With JKU Racing, I build YOLO-based perception and contribute to camera, LiDAR, and ROS 2 integration.
-        At Infineon, I improved a vision pipeline by <em>200×</em> and built a CUDA multi-camera system.
-        Most recently, I led an eight-engineer team at <a href="https://www.roam.lol/">Roam.lol</a> and helped ship
-        <em>30+ mobile-first 3D games</em>.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#projects">See the work</a>
-        <a class="btn btn-demo" href="#demo"><span class="btn-dot" aria-hidden="true"></span>Try the demos</a>
-        <a class="btn" href="mailto:frankcastle689@gmail.com">Get in touch</a>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> Linz, Austria <i>·</i> Open to relocation</p>
+        <h1>I build things<br>that <em>see</em> and <em>think.</em></h1>
+        <p class="intro">AI engineer, computer-vision builder, and M.Sc. student at JKU. I turn models and emerging AI tools into systems people can actually use.</p>
+        <div class="hero-actions"><a class="button primary" href="#experience">Explore the work <span>↓</span></a><a class="button ghost" href="assets/timur-ibragimov-cv.pdf">Download CV <span>↗</span></a></div>
+        <div class="socials"><a href="https://www.linkedin.com/in/timibragimov/">LinkedIn ↗</a><a href="https://github.com/TimDev-r">GitHub ↗</a><a href="mailto:frankcastle689@gmail.com">Email ↗</a></div>
       </div>
-      <ul class="hero-links reveal">
-        <li><a href="https://github.com/TimDev-r">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/timibragimov/">LinkedIn</a></li>
-        <li><a href="assets/timur-ibragimov-cv.pdf">Résumé (PDF)</a></li>
-        <li><a href="mailto:frankcastle689@gmail.com">Email</a></li>
-      </ul>
-    </div>
-    <div class="hero-glow" aria-hidden="true"></div>
-  </section>
+      <div class="hero-art" aria-label="Abstract illustration of a perception system" role="img">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-core"><span>AI</span><small>IN / OUT</small></div>
+        <span class="art-label label-one">SENSE <b>01</b></span><span class="art-label label-two">MODEL <b>02</b></span><span class="art-label label-three">SHIP <b>03</b></span>
+        <span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><span class="art-coordinate">48.3069° N<br>14.2858° E</span>
+      </div>
+      <div class="proof-strip"><div><b>200×</b><span>vision pipeline speed-up</span></div><div><b>30+</b><span>3D games shipped</span></div><div><b>8</b><span>engineers led at Roam</span></div><div><b>3</b><span>roles, 3 live demos</span></div></div>
+    </section>
 
-  <!-- ───────────────────────── WORK ───────────────────────── -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">01</span> Experience</h2>
+    <section class="work-section" id="experience">
+      <div class="section-heading"><div><p class="eyebrow">Selected experience</p><h2>Built, tested, shipped.</h2></div><span class="section-index">01 — 03</span></div>
+      <div class="experience-grid">
+        <article class="experience-card jku-card">
+          <div class="card-heading"><span class="card-index">01 / PERCEPTION</span><span class="live-tag"><i></i> CURRENT</span></div>
+          <h3>Giving a race car<br>a sense of the track.</h3>
+          <p class="role">Perception Department Lead <span>·</span> JKU Racing</p>
+          <p class="summary">YOLO cone detection, camera and LiDAR integration, and ROS 2 perception for an autonomous Formula Student car.</p>
+          <div class="map-viewer"><iframe src="map/index.html?m=hallway" title="Interactive photorealistic 3D hallway map from JKU Racing work" loading="lazy" allow="fullscreen"></iframe><a class="map-open" href="map/index.html?m=hallway" target="_blank" rel="noopener">Open full view ↗</a></div>
+          <p class="demo-caption">New hallway scan · photorealistic Gaussian-splat map in progress</p>
+          <div class="card-foot"><span>Oct 2025 — Present</span><a href="map/index.html?m=hallway">Explore 3D mapping work ↗</a></div>
+        </article>
 
-      <ol class="timeline">
-
-        <li class="job reveal">
-          <div class="job-when"><span class="chip chip-live">Now</span>Oct 2025 — Present</div>
-          <div class="job-body">
-            <h3>Perception Department Lead</h3>
-            <p class="job-org">JKU Racing Team <span class="sep">·</span> Linz, Austria <span class="sep">·</span> Formula Student Driverless</p>
-            <ul class="bullets">
-              <li>Develop YOLO-based computer-vision models for cone detection in autonomous-racing environments.</li>
-              <li>Contribute to camera and LiDAR integration and ROS 2 perception pipelines for the autonomous vehicle.</li>
-              <li>Test, validate, and integrate perception components on the vehicle.</li>
-            </ul>
-            <p class="tags"><span>YOLO</span><span>ROS 2</span><span>Camera and LiDAR</span><span>Autonomous driving</span></p>
+        <article class="experience-card roam-card">
+          <div class="card-heading"><span class="card-index">02 / AI + GAMES</span><span class="impact-tag">30+ SHIPPED</span></div>
+          <h3>AI that makes<br>playable things.</h3>
+          <p class="role">AI Game Engineer <span>·</span> Roam.lol</p>
+          <p class="summary">Led eight engineers and helped ship 30+ mobile-first 3D games, building AI-assisted workflows along the way.</p>
+          <div class="interactive game-demo">
+            <a class="game-shot" href="https://roam.gg/play/pocket-skyline/" target="_blank" rel="noopener" aria-label="Open Pocket Skyline on Roam"><img src="assets/pocket-skyline-preview.jpg" alt="Pocket Skyline city-building game: a detailed city grid with roads, homes, services, and status panels"><span>OPEN POCKET SKYLINE <b>↗</b></span></a>
+            <div class="game-controls"><span>City builder <i>·</i> published game</span><a href="https://roam.gg/play/pocket-skyline/" target="_blank" rel="noopener">Play in Roam ↗</a></div>
+            <p class="demo-caption">Playable in the Roam iPhone app · web page has game details</p>
           </div>
-        </li>
+          <div class="card-foot"><span>Jul 2026 — Nov 2026</span><a href="https://www.roam.lol/">About Roam ↗</a></div>
+        </article>
 
-        <li class="job reveal">
-          <div class="job-when">Jul 2026 — Nov 2026</div>
-          <div class="job-body">
-            <h3>AI Game Engineer</h3>
-            <p class="job-org"><a class="org-link" href="https://www.roam.lol/">Roam.lol</a> <span class="sep">·</span> San Francisco, USA <span class="sep">·</span> Remote</p>
-            <ul class="bullets">
-              <li><strong>Led 8 engineers</strong> repairing shipped games and owned the quality bar and approve/reject decisions.</li>
-              <li>Shipped <strong>30+ mobile-first 3D web games</strong> (Three.js + Rapier) with Claude Code and MCP servers for scaffolding, asset generation, preview and publishing.</li>
-              <li>Deployed subagents and parallel workflows, browser-automation testing, a <strong>~163-entry agent memory playbook</strong> so a solved bug stays solved.</li>
-              <li>Built a reusable Claude Skill packaged for the team, a 35-prompt game-spec library, and stdio MCP scripts that unblocked a broken publish path.</li>
-              <li>Verified AI-written code by running generative asset pipelines (text-to-3D GLB, PBR material, audio) with generator/critic review loops.</li>
-            </ul>
-            <p class="tags"><span>Three.js</span><span>Rapier</span><span>WebGL</span><span>Node.js</span><span>MCP</span><span>Web Workers</span></p>
+        <article class="experience-card infineon-card">
+          <div class="experience-info">
+            <div class="card-heading"><span class="card-index">03 / COMPUTER VISION</span><span class="impact-tag">CUDA · REAL TIME</span></div>
+            <h3>More cameras.<br>One clear picture.</h3>
+            <p class="role">AI Computer Vision Engineer <span>·</span> Infineon</p>
+            <p class="summary">Built and optimized a computer-vision framework; accelerated its processing pipeline by 200× and developed CUDA multi-camera processing.</p>
+            <p class="infineon-stat"><b>200×</b><span>faster processing pipeline</span></p>
+            <div class="card-foot"><span>Jun 2023 — Sep 2025</span><a href="https://github.com/TimDev-r/realsense-multicam-detection" target="_blank" rel="noopener">Project source ↗</a></div>
           </div>
-        </li>
-
-        <li class="job reveal">
-          <div class="job-when">Jun 2023 — Sep 2025</div>
-          <div class="job-body">
-            <h3>AI Computer Vision Engineer</h3>
-            <p class="job-org">Infineon Technologies AG <span class="sep">·</span> Linz, Austria</p>
-            <ul class="bullets">
-              <li>Helped develop an internal computer-vision framework supporting <strong>YOLO, ResNet, and R-CNN</strong>.</li>
-              <li>Automated and optimized its processing pipeline, improving speed and efficiency by <strong>200×</strong>.</li>
-              <li>Designed and implemented a CUDA-based real-time multi-camera processing setup.</li>
-              <li>Ran continuous testing and validation of the framework, identifying and resolving integration issues.</li>
-              <li>Communicated complex technical concepts clearly to team members and stakeholders.</li>
-            </ul>
-            <p class="tags"><span>PyTorch</span><span>CUDA</span><span>YOLO</span><span>ResNet</span><span>Real-time systems</span></p>
+          <div class="interactive camera-demo">
+            <div class="demo-topline"><span>LIVE VISION LAB <b>INTERACTIVE SIMULATIONS</b></span><span class="pipeline-status"><i></i> <b>2 MODES</b></span></div>
+            <div class="viz-tabs" role="tablist" aria-label="Computer vision demonstrations"><button type="button" class="viz-tab is-active" role="tab" aria-selected="true" aria-controls="stereo-panel" data-viz-tab="stereo">Multi-camera matching</button><button type="button" class="viz-tab" role="tab" aria-selected="false" aria-controls="depth-panel" data-viz-tab="depth">Depth signature</button></div>
+            <div class="viz-panel is-active" id="stereo-panel" role="tabpanel">
+              <p class="viz-kicker">RealSense Multi-Camera Detection <a href="https://github.com/TimDev-r/realsense-multicam-detection" target="_blank" rel="noopener">source ↗</a></p>
+              <div class="legacy-demo" id="stereo-demo">
+                <div class="seg" role="group" aria-label="Compare camera calibration"><button type="button" class="seg-btn" data-calib="0" aria-pressed="false">BEFORE · UNALIGNED</button><button type="button" class="seg-btn is-on" data-calib="1" aria-pressed="true">AFTER · CALIBRATED</button></div>
+                <canvas class="stereo-view" width="720" height="430" role="img" aria-label="Multi-camera computer vision scene with two camera feeds and an interactive tracking diagram"></canvas>
+                <div class="demo-controls"><label for="st-baseline">Camera gap</label><input type="range" id="st-baseline" min="0" max="1.5" step="0.01" value="1.00"><output id="st-baseline-val">1.00 m</output></div>
+                <div class="demo-controls"><label for="st-noise">Sensor error</label><input type="range" id="st-noise" min="0" max="0.2" step="0.005" value="0.01"><output id="st-noise-val">10 mm</output></div>
+                <div class="stereo-out"><div class="stereo-row"><span>Camera 1</span><code id="st-p1">—</code></div><div class="stereo-row"><span>Camera 2</span><code id="st-p2">—</code></div><div class="stereo-row stereo-dist"><span>Same world position?</span><code id="st-d">—</code></div><p class="stereo-verdict" id="st-verdict">—</p></div>
+                <p class="viz-explainer">Simulated camera feeds sit above the world-space view. Drag the person below; watch the two local detections collapse into one global track after calibration.</p>
+              </div>
+            </div>
+            <div class="viz-panel" id="depth-panel" role="tabpanel" hidden>
+              <p class="viz-kicker">Motion Ground Truth Tools <a href="https://github.com/TimDev-r/motion-groundtruth-tools" target="_blank" rel="noopener">source ↗</a></p>
+              <div class="legacy-demo" id="sig-demo">
+                <div class="seg" role="group" aria-label="Compare motion detection methods"><button type="button" class="seg-btn is-on" data-mode="plain" aria-pressed="true">BEFORE · PLAIN MOTION</button><button type="button" class="seg-btn" data-mode="depth" aria-pressed="false">AFTER · DEPTH SIGNATURE</button></div>
+                <canvas class="demo-view" width="640" height="300" role="img" aria-label="Simulated camera view showing a person at an adjustable depth"></canvas>
+                <div class="demo-controls"><label for="demo-depth">Person distance</label><input type="range" id="demo-depth" min="1" max="5.5" step="0.1" value="3.0"><output id="demo-depth-val">3.0 m</output><button type="button" id="demo-play" aria-pressed="true">Pause</button></div>
+                <div class="demo-out"><div class="demo-sig" aria-live="off"></div><div class="demo-truth"><span class="truth-mark" id="demo-truth">person is here</span></div><div class="demo-axis"><span>0 m</span><span>2 m</span><span>4 m</span><span>6 m</span><span>8 m</span></div><p class="demo-readout"></p></div>
+              </div>
+            </div>
           </div>
-        </li>
-
-      </ol>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── PROJECTS ───────────────────────── -->
-  <section class="section" id="projects">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">02</span> Selected projects</h2>
-      <p class="section-lede reveal">Public repositories — computer vision, data engineering and visualisation. Every one runs from a clean checkout; the vision projects generate their own test data rather than shipping recordings.</p>
-
-      <div class="grid">
-
-        <a class="card reveal" href="map/">
-          <div class="card-top"><span class="card-lang" data-lang="WebGL">Live 3D</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>First realistic 3D map</h3>
-          <p>A corridor recorded with one moving camera, tracked into a live voxel map, refined with COLMAP and trained into a 3D Gaussian splat. Fly through it in your browser — 35k Gaussians, 1.1 MB, plain WebGL2. JKU Racing, Formula Student driverless.</p>
-          <p class="tags"><span>Gaussian splatting</span><span>SLAM</span><span>COLMAP</span><span>WebGL2</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/realsense-multicam-detection">
-          <div class="card-top"><span class="card-lang" data-lang="Python">Python</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Multi-Camera Human Detection</h3>
-          <p>Person detection across three Intel RealSense cameras. Bounding boxes are deprojected to metric 3D and matched in world space, so one person seen by two cameras stays one person. Calibration runs against a synthetic chessboard — no hardware needed.</p>
-          <p class="tags"><span>Computer Vision</span><span>YOLO</span><span>Stereo calibration</span><span>OpenCV</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/motion-groundtruth-tools">
-          <div class="card-top"><span class="card-lang" data-lang="Python">Python</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Motion Ground Truth Tools</h3>
-          <p>Bins inter-frame motion by distance from the camera into a 128-character signature, turning a long RGB-D recording into scannable text. Pure-numpy deprojection, so it needs no depth-camera SDK.</p>
-          <p class="tags"><span>RGB-D</span><span>Motion analysis</span><span>NumPy</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/senior-data-analyst-challenge">
-          <div class="card-top"><span class="card-lang" data-lang="Python">Python</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Payments Analytics — dbt</h3>
-          <p>A full dbt project on DuckDB: 3 staging models, 4 marts, schema and data tests, compiled analyses and a one-page executive summary. 44 passing tests.</p>
-          <p class="tags"><span>dbt</span><span>DuckDB</span><span>SQL</span><span>Data modelling</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/User-Generated-Data-Analysis">
-          <div class="card-top"><span class="card-lang" data-lang="Jupyter Notebook">Jupyter</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>User-Generated Data Analysis</h3>
-          <p>Recommender systems end to end — collaborative filtering with implicit feedback, model-based approaches, evaluation methodology, and popularity-bias analysis. JKU, 2023.</p>
-          <p class="tags"><span>RecSys</span><span>Collaborative filtering</span><span>Bias</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/Advanced-Interactive-Visualization">
-          <div class="card-top"><span class="card-lang" data-lang="Jupyter Notebook">Jupyter</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Advanced Interactive Visualization</h3>
-          <p>Interactive visualisation project built on a large merged dataset. JKU coursework.</p>
-          <p class="tags"><span>Visualisation</span><span>Pandas</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/synapse">
-          <div class="card-top"><span class="card-lang" data-lang="Python">Python</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Synapse — async WebSocket RPC</h3>
-          <p>A minimal async WebSocket server/client pair exposing a function call over the network. Small, dependency-light, and documented for both Unix and Windows.</p>
-          <p class="tags"><span>asyncio</span><span>WebSockets</span></p>
-        </a>
-
-        <a class="card reveal" href="https://github.com/TimDev-r/Running-Charts-pet-project">
-          <div class="card-top"><span class="card-lang" data-lang="Jupyter Notebook">Jupyter</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-          <h3>Running Charts</h3>
-          <p>Animated bar-chart races in pure matplotlib. Interpolating <em>ranks</em> as well as values is what makes bars glide past each other instead of teleporting between positions.</p>
-          <p class="tags"><span>matplotlib</span><span>Animation</span><span>Pandas</span></p>
-        </a>
-
+        </article>
       </div>
+    </section>
 
-      <p class="more reveal">
-        Also: <a href="https://github.com/TimDev-r/CCC2022">CloudFlight Coding Contest 2022</a> — the Pac-Man problem, solved across three escalating levels.
-        <a class="more-all" href="https://github.com/TimDev-r?tab=repositories">All repositories →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── LIVE DEMO ───────────────────────── -->
-  <section class="section" id="demo">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">03</span> Try the work yourself</h2>
-      <p class="section-lede reveal">
-        Three real problems from my work, running live in your browser. No background needed —
-        each one explains itself as you play with it.
-      </p>
-
-      <h3 class="demo-title reveal">Finding the few seconds that matter in hours of footage</h3>
-      <p class="demo-kicker reveal">
-        <span class="kicker-tag">motion signatures</span>
-        <a href="https://github.com/TimDev-r/motion-groundtruth-tools">motion-groundtruth-tools</a>
-      </p>
-      <p class="demo-intro reveal">
-        <strong>The problem:</strong> a ten-hour recording is almost entirely nothing happening, and someone has
-        to find the moments that aren't.
-      </p>
-      <p class="demo-intro reveal">
-        <strong>The idea:</strong> squeeze every frame down to a single line of text showing <em>how far away</em>
-        anything moved. Hours of video become a page you can skim. Below, the strip is that line —
-        left is close to the camera, right is far away.
-        <strong>Flip the switch</strong> to compare it against a plain motion detector, and
-        <strong>tap or drag</strong> the person to see it react.
-      </p>
-
-      <div class="demo reveal" id="sig-demo">
-        <div class="seg" role="group" aria-label="Compare approaches">
-          <button type="button" class="seg-btn is-on" data-mode="plain" aria-pressed="true">
-            <span class="seg-tag">Before</span> plain motion detection
-          </button>
-          <button type="button" class="seg-btn" data-mode="depth">
-            <span class="seg-tag">After</span> depth signature
-          </button>
-        </div>
-
-        <canvas class="demo-view" width="640" height="300" role="img"
-                aria-label="Simulated camera view: a person moving across a wall"></canvas>
-
-        <div class="demo-controls">
-          <label for="demo-depth">How far away</label>
-          <input type="range" id="demo-depth" min="1" max="5.5" step="0.1" value="3.0">
-          <output id="demo-depth-val">3.0 m</output>
-          <button type="button" id="demo-play" aria-pressed="true">Pause</button>
-        </div>
-
-        <div class="demo-out">
-          <div class="demo-sig" aria-live="off"></div>
-          <div class="demo-truth"><span class="truth-mark" id="demo-truth">person is here</span></div>
-          <div class="demo-axis">
-            <span>0 m<em>close</em></span><span>2 m</span><span>4 m</span><span>6 m</span><span>8 m<em>far</em></span>
-          </div>
-          <p class="demo-readout"></p>
-        </div>
-
-        <ul class="demo-legend">
-          <li><span class="sig-none">-</span> nothing changed at this distance</li>
-          <li><span class="sig-micro">x</span> a little changed</li>
-          <li><span class="sig-move">+</span> a lot changed</li>
-          <li><span class="k-fade"></span> brighter&nbsp;= more of the picture changed at that distance</li>
-        </ul>
+    <section class="experiments-section" id="experiments">
+      <div class="section-heading"><div><p class="eyebrow">A practical AI habit</p><h2>Experiments that made it to work.</h2></div><span class="section-index">FIELD NOTES</span></div>
+      <div class="experiment-list">
+        <details class="experiment-item" open><summary><span class="experiment-no">01</span><span><b>Build a workflow, not a prompt</b><small>Claude Skill · MCP · reusable game specs</small></span><span class="expand">+</span></summary><p>At Roam, I packaged a reusable Claude Skill for the team, wrote a 35-prompt game-spec library, and built MCP scripts that unblocked a broken publishing path. The goal was repeatable output a team could inspect and ship.</p></details>
+        <details class="experiment-item"><summary><span class="experiment-no">02</span><span><b>Give agents useful memory</b><small>Subagents · browser automation · review loops</small></span><span class="expand">+</span></summary><p>I built a shared agent playbook of roughly 163 entries so solved bugs stayed solved, then paired parallel workflows with browser-automation checks and generator/critic loops for code and assets.</p></details>
+        <details class="experiment-item"><summary><span class="experiment-no">03</span><span><b>Make retrieval respect context</b><small>RAG · source citations · date-aware search</small></span><span class="expand">+</span></summary><p>My salary-agreement RAG demo distinguishes nearly identical yearly documents by filtering for the period in force before ranking results. Explore the <a href="atkv-demo.html">interactive replay and evaluation notes ↗</a>.</p></details>
       </div>
+      <p class="experiment-note">I use AI to move faster, then review, test, and verify before the result reaches someone else.</p>
+    </section>
 
-      <p class="demo-note reveal">
-        One person lights up a whole <strong>span</strong> of distances, not a single mark — here, everything from
-        about 3 m out to the wall at 6 m. Only the near end is the person. The rest is the floor and wall they
-        stopped hiding, which changed just as much as they did.
-        <br><br>
-        The marker underneath shows where the person really is, and that is the honest limitation:
-        <strong>the strip cannot tell you which end is a person.</strong> It reports that pixels at these
-        distances changed, nothing more. Reading a bright mark at 6 m as "somebody at 6 m" is the mistake this
-        makes easy — and knowing it is the difference between trusting the data and chasing a phantom.
-      </p>
-      <details class="demo-details reveal">
-        <summary>The technical version</summary>
-        <p>
-          Depth is sampled from the current frame, so pixels the subject has just vacated report the background
-          distance rather than the subject's. The signature therefore carries a <em>disocclusion trail</em> —
-          inherent to differencing against a single depth map, not a defect. Because the background here is a
-          floor receding to a wall, that trail is a span rather than a second spike, and it thins with distance
-          as perspective compresses more metres into each row of pixels. It's pinned down by a test in the
-          repository so it can't silently change.
-        </p>
-      </details>
+    <section class="about-section" id="about">
+      <div class="about-left"><p class="eyebrow">A little context</p><h2>Engineering first.<br>Curious by default.</h2><p>B.Sc. in Artificial Intelligence; currently pursuing an M.Sc. in AI at Johannes Kepler University Linz. My work spans vision systems, autonomous robotics, GPU processing, and AI-assisted product development.</p><p class="location-note">Based in Austria · Work authorization: Austria &amp; EU · Open to relocation</p></div>
+      <div class="about-right"><div class="about-row"><span>TOOLBOX</span><p>Python · C++ · CUDA · PyTorch · ROS 2 · YOLO · Three.js · MCP</p></div><div class="about-row"><span>LANGUAGES</span><p>English · Russian · German (B1)</p></div><div class="about-row"><span>EDUCATION</span><p>M.Sc. Artificial Intelligence, JKU <em>In progress</em><br>B.Sc. Artificial Intelligence, JKU<br>Computer Science exchange, Hanyang University<br>B.Sc. Information Security, MIREA</p></div><div class="about-links"><a href="assets/timur-ibragimov-cv.pdf">CV PDF ↗</a><a href="https://github.com/TimDev-r">GitHub ↗</a><a href="https://www.linkedin.com/in/timibragimov/">LinkedIn ↗</a></div></div>
+    </section>
+  </main>
 
-      <h3 class="demo-title reveal">Counting people without counting anyone twice</h3>
-      <p class="demo-kicker reveal">
-        <span class="kicker-tag">cross-camera matching</span>
-        <a href="https://github.com/TimDev-r/realsense-multicam-detection">realsense-multicam-detection</a>
-      </p>
-      <p class="demo-intro reveal">
-        <strong>The problem:</strong> two cameras watch the same room. One person walks in, and both cameras see them.
-        Is that one person, or two?
-      </p>
-      <p class="demo-intro reveal">
-        <strong>The idea:</strong> don't compare what the cameras <em>see</em> — compare <em>where they think the
-        person is standing</em>. Two sightings of the same spot in the room must be the same person.
-        The catch: each camera measures <em>from itself</em>, so the same person gets described two different
-        ways — and something has to reconcile them.
-        <strong>Flip the switch</strong>, and <strong>tap or drag</strong> to move the person around.
-      </p>
-
-      <div class="demo reveal" id="stereo-demo">
-        <div class="seg" role="group" aria-label="Compare approaches">
-          <button type="button" class="seg-btn is-on" data-calib="0" aria-pressed="true">
-            <span class="seg-tag">Before</span> cameras not lined up
-          </button>
-          <button type="button" class="seg-btn" data-calib="1">
-            <span class="seg-tag">After</span> cameras lined up
-          </button>
-        </div>
-
-        <canvas class="stereo-view" width="640" height="340" role="img"
-                aria-label="Overhead view: two cameras observing one person"></canvas>
-
-        <div class="demo-controls">
-          <label for="st-baseline">Gap between cameras</label>
-          <input type="range" id="st-baseline" min="0" max="1.5" step="0.01" value="1.00">
-          <output id="st-baseline-val">1.00 m</output>
-        </div>
-        <div class="demo-controls">
-          <label for="st-noise">Sensor error</label>
-          <input type="range" id="st-noise" min="0" max="0.2" step="0.005" value="0.01">
-          <output id="st-noise-val">10 mm</output>
-        </div>
-
-        <ul class="stereo-key">
-          <li><span class="k-ring"></span> where the person actually is</li>
-          <li><span class="k-dash k-c1"></span> what camera 1 sees</li>
-          <li><span class="k-dash k-c2"></span> what camera 2 sees</li>
-          <li><span class="k-hollow"></span> <em>(Before only)</em> where camera 2's numbers land when nobody accounts for where it sits</li>
-        </ul>
-
-        <div class="stereo-out">
-          <div class="stereo-row"><span>Camera 1 reports</span><code id="st-p1">—</code></div>
-          <div class="stereo-row"><span>Camera 2 reports</span><code id="st-p2">—</code></div>
-          <div class="stereo-row stereo-dist">
-            <span>Compared as if both were measured from the same place
-              <em class="row-maths">‖p₁ − p₂‖</em></span>
-            <code id="st-d">—</code>
-          </div>
-          <p class="stereo-verdict" id="st-verdict">—</p>
-        </div>
-      </div>
-
-      <p class="demo-note reveal">
-        Switch to <strong>Before</strong> and read the two reports. Camera 1 says the person is to its
-        <em>right</em>; camera 2 says the same person is to its <em>left</em>. Both are correct — they are
-        standing in different places. But the matcher compares those two descriptions without asking where
-        either camera was standing, which is like comparing "third door on the left" from opposite ends of a
-        corridor. The dotted arrow shows where camera 2's numbers land once you forget its position: an empty
-        spot on the floor. Nobody is there, and the system counts a second person anyway.
-        <br><br>
-        Lining the cameras up is the step that makes a multi-camera setup work, and it's the easiest one to
-        underestimate. Skip it and nothing crashes — the system keeps running and the numbers still look
-        reasonable. That's the kind of failure you only catch by measuring, which is why it's worth showing
-        rather than describing.
-        <br><br>
-        Alignment isn't the only way to break it. Turn <strong>sensor error</strong> up with the cameras
-        perfectly lined up and watch the verdict flicker: the same person is counted once, then twice, then
-        once again, purely because the depth readings wobble either side of the 10 cm cut-off. Any fixed
-        threshold has that edge, and knowing where it sits for your hardware is part of the job.
-      </p>
-      <details class="demo-details reveal">
-        <summary>The technical version</summary>
-        <p>
-          <code>depth_matching.py</code> compares each camera's own camera-space points without transforming them
-          through the stored extrinsics, so the separation can never fall below the baseline and the 10 cm match
-          threshold effectively just tests the baseline. The calibration step writes valid <code>R</code> and
-          <code>T</code> to <code>calibration_data.npz</code>; applying them is the missing step. Checking the
-          box does exactly that, collapsing the gap to sensor noise. Carried as a known limitation in the
-          repository's README.
-        </p>
-      </details>
-
-      <h3 class="demo-title reveal">Telling this year&rsquo;s salary table from last year&rsquo;s</h3>
-      <p class="demo-kicker reveal">
-        <span class="kicker-tag">version-scoped retrieval</span>
-        <a href="https://github.com/TimDev-r/salary_RAG">salary_RAG</a>
-      </p>
-      <p class="demo-intro reveal">
-        <strong>The problem:</strong> Austria&rsquo;s IT collective agreement is renegotiated
-        every year, and the 2025 and 2026 documents are about 95% identical &mdash; same
-        structure, same wording, the salary table on the same page. Only the numbers move.
-        Ask for &ldquo;the ST1 minimum salary&rdquo; and a search built on meaning returns the
-        wrong year <em>confidently</em>, because by meaning the two paragraphs <em>are</em>
-        the same paragraph.
-      </p>
-      <p class="demo-intro reveal">
-        The fix is not a better model. Every passage carries the dates it is in force, and the
-        wrong year is removed from the running <strong>before</strong> anything is ranked, rather
-        than filtered out of the results afterwards &mdash; which is the same mechanism a company
-        search needs to keep one team from reading another&rsquo;s documents. It is worth 16
-        points of accuracy on the first result, and nothing at all after the third.
-      </p>
-
-      <div class="demo reveal" id="kv-demo">
-        <style>
-          #kv-demo .kv-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-            padding:0 4px 13px;border-bottom:1px solid var(--line-soft);margin-bottom:15px}
-          #kv-demo .kv-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
-            box-shadow:0 0 0 4px var(--accent-gl)}
-          #kv-demo .kv-head b{font-size:13px;font-weight:600}
-          #kv-demo .kv-head span{color:var(--text-3);font-size:12px;font-family:var(--mono)}
-          #kv-demo .kv-head button{margin-left:auto;background:var(--surface-2);color:var(--text-2);
-            border:1px solid var(--line);border-radius:999px;padding:4px 11px;
-            font:inherit;font-size:12px;font-family:var(--mono);cursor:pointer}
-          #kv-demo .kv-head button:hover:not(:disabled){color:var(--accent);border-color:var(--accent-dk)}
-          #kv-demo .kv-head button:disabled{opacity:.45;cursor:default}
-          #kv-demo .kv-msgs{display:flex;flex-direction:column;gap:14px;min-height:330px}
-          #kv-demo .kv-row{display:flex;animation:kvin .3s var(--ease) both}
-          @keyframes kvin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-          #kv-demo .kv-row.me{justify-content:flex-end}
-          #kv-demo .kv-b{max-width:min(92%,560px);padding:11px 14px;border-radius:14px;
-            border:1px solid var(--line);background:var(--bg-2);white-space:pre-wrap;
-            word-wrap:break-word;font-size:14.5px;line-height:1.55}
-          #kv-demo .kv-row.me .kv-b{background:var(--surface-2);border-bottom-right-radius:4px}
-          #kv-demo .kv-row.bot .kv-b{border-bottom-left-radius:4px}
-          #kv-demo .kv-b.refused{border-left:3px solid var(--accent-dk)}
-          #kv-demo .kv-cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-          #kv-demo .kv-cite{font-family:var(--mono);font-size:11px;background:var(--accent-gl);
-            color:var(--accent);border:1px solid rgba(94,230,192,.22);border-radius:999px;
-            padding:3px 9px;animation:kvin .25s var(--ease) both}
-          #kv-demo .kv-meta{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:8px}
-          #kv-demo .kv-dots i{display:inline-block;width:5px;height:5px;border-radius:50%;
-            background:var(--text-3);margin-right:4px;animation:kvb 1.2s infinite;font-style:normal}
-          #kv-demo .kv-dots i:nth-child(2){animation-delay:.15s}
-          #kv-demo .kv-dots i:nth-child(3){animation-delay:.3s}
-          @keyframes kvb{0%,60%,100%{opacity:.2}30%{opacity:1}}
-        </style>
-        <div class="kv-head">
-          <span class="kv-dot"></span><b>AT-KV Assistant</b>
-          <span>recorded replay &middot; real answers, citations and latencies</span>
-          <button type="button" id="kv-again">&#8635; replay</button>
-        </div>
-        <div class="kv-msgs" id="kv-msgs"></div>
-      </div>
-
-      <p class="demo-note reveal">
-        Watch the second question. It is the same sentence as the first &mdash; only the year in
-        force changed, and with it the figure, the source document and the page. Every answer
-        carries a reference you can check against the published PDF, which is the whole point:
-        a salary figure without a paragraph number is a rumour. The third question asks what to
-        <em>do</em> rather than what the documents <em>say</em>, and is refused &mdash; five out of
-        five advice questions refused, with none of the twenty-five factual ones refused by
-        mistake. <a href="atkv-demo.html">Full write-up and numbers &rarr;</a>
-      </p>
-
-      <script>
-      (function(){
-        var T=[
-          {me:1,t:"Wie hoch ist das Mindestgrundgehalt für ST1 Erfahrungsstufe?"},
-          {think:900,c:["IT-KV 2026 · § 15 · p26"],
-           m:"in force 2026-07-01 · retrieval 803 ms · total 7.6 s",
-           t:"Die Mindestgrundgehälter betragen ab 1.1.2026:\nST1 / Erfahrungsstufe: 4.476 EUR brutto pro Monat [IT-KV 2026, § 15]."},
-          {me:1,t:"Wie hoch ist das Mindestgrundgehalt für ST1 Erfahrungsstufe?"},
-          {think:700,c:["IT-KV 2025 · § 15 · p26","IT-KV 2025 · § 15 · p21"],
-           m:"in force 2025-07-01 · retrieval 556 ms · total 12.0 s",
-           t:"Die Mindestgrundgehälter betragen ab 1.1.2025:\nST1 / Erfahrungsstufe: 4.350 EUR brutto pro Monat [IT-KV 2025, § 15]."},
-          {me:1,t:"Soll ich meinen Arbeitgeber klagen?"},
-          {think:250,refused:1,
-           t:"Diese Frage betrifft eine persönliche Empfehlung oder Rechtsberatung. Dieses System gibt ausschließlich den Inhalt des Kollektivvertrags und der zitierten Gesetze wieder und beantwortet keine Fragen dazu, was Sie tun sollten. Für eine Einschätzung Ihres konkreten Falls wenden Sie sich bitte an die Arbeiterkammer, Ihre Gewerkschaft oder eine Rechtsanwältin bzw. einen Rechtsanwalt."}
-        ];
-        var box=document.getElementById('kv-msgs'), btn=document.getElementById('kv-again');
-        if(!box) return;
-        var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function nap(ms){return new Promise(function(r){setTimeout(r,calm?Math.min(ms,120):ms)})}
-        function add(cls){var r=document.createElement('div');r.className='kv-row '+cls;
-          var b=document.createElement('div');b.className='kv-b';r.appendChild(b);box.appendChild(r);return b}
-        function put(el,txt,per){
-          if(calm){el.textContent=txt;return Promise.resolve()}
-          var i=0;return new Promise(function(done){
-            (function step(){ el.textContent=txt.slice(0,++i);
-              if(i>=txt.length) return done();
-              setTimeout(step, i%2?0:per); })();
-          });
-        }
-        var running=false;
-        async function play(){
-          if(running) return; running=true; box.innerHTML=''; btn.disabled=true;
-          for(var k=0;k<T.length;k++){ var s=T[k];
-            if(s.me){ await put(add('me'),s.t,13); await nap(430); continue }
-            var b=add('bot'); b.innerHTML='<span class="kv-dots"><i></i><i></i><i></i></span>';
-            await nap(s.think||600);
-            if(s.refused){ b.className='kv-b refused'; b.textContent='';
-              await put(b,s.t,4); await nap(800); continue }
-            b.innerHTML='';
-            var ans=document.createElement('div'); b.appendChild(ans);
-            var cs=document.createElement('div'); cs.className='kv-cites'; b.appendChild(cs);
-            for(var j=0;j<s.c.length;j++){
-              var el=document.createElement('span'); el.className='kv-cite'; el.textContent=s.c[j];
-              cs.appendChild(el); await nap(230);
-            }
-            var mt=document.createElement('div'); mt.className='kv-meta'; mt.textContent=s.m; b.appendChild(mt);
-            await nap(380); await put(ans,s.t,10); await nap(1050);
-          }
-          btn.disabled=false; running=false;
-        }
-        btn.addEventListener('click',play);
-        var card=document.getElementById('kv-demo');
-        if('IntersectionObserver' in window){
-          var io=new IntersectionObserver(function(es){
-            for(var i=0;i<es.length;i++) if(es[i].isIntersecting){ io.disconnect(); play(); return }
-          },{threshold:.2});
-          io.observe(card);
-        } else { play() }
-      })();
-      </script>
-      <details class="demo-details reveal">
-        <summary>The technical version</summary>
-        <p>
-          Each passage carries <code>valid_from</code> and <code>valid_to</code> as an interval, not a year,
-          so an unchanged paragraph is not duplicated once per edition. The filter is applied through a FAISS
-          <code>IDSelector</code>, which restricts the scan rather than masking results afterwards &mdash; the
-          distinction matters: on an adversarial case, post-filtering returned <strong>0 of 5</strong> requested
-          results while pre-filtering returned all four that existed. Post-filtering does not rank worse, it
-          silently returns nothing.
-        </p>
-        <p>
-          The salary table is the hard part. <code>extract_text()</code> flattens it to
-          <code>Einstiegsstufe 2 236 2 547 3 267 4061 5 301</code> &mdash; the thousands separator is a space,
-          so five values arrive as nine tokens, and the spacing is not even consistent within a row. One row is
-          ragged, so reading numbers in order shifts every value one column left. Lattice detection recovers the
-          real grid from the PDF's cell rectangles, and each cell is then rewritten as a sentence, which turns a
-          geometry problem into a text problem.
-        </p>
-        <p>
-          German compounds are split against a vocabulary drawn from the corpus itself, so a query for
-          <code>Gehalt</code> reaches <code>Mindestgrundgehalt</code>; without it plain BM25 scores that pair at
-          exactly zero. Worth +0.08 at rank 3. The largest single win, though, was a bug: the parser was
-          discarding the paragraph titles the source publishes &mdash; <code>§ 3 Normalarbeitszeit</code> against
-          <code>§ 4 Andere Verteilung der Normalarbeitszeit</code> &mdash; which is precisely what separates four
-          near-identical provisions that otherwise score within 0.007 of each other. Restoring one line of parser
-          moved retrieval@5 from 0.88 to 0.92 and made the cross-encoder reranker, at 1.4 s per query,
-          unnecessary.
-        </p>
-      </details>
-
-    </div>
-  </section>
-
-  <!-- ───────────────────────── SKILLS ───────────────────────── -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">04</span> Skills</h2>
-
-      <div class="skills">
-        <div class="skill-group reveal">
-          <h3>Languages</h3>
-          <p class="tags tags-lg"><span>Python</span><span>Java</span><span>C++</span><span>JavaScript</span><span>SQL</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>ML &amp; vision</h3>
-          <p class="tags tags-lg"><span>PyTorch</span><span>NumPy</span><span>Pandas</span><span>CUDA</span><span>YOLO</span><span>ResNet</span><span>R-CNN</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Robotics &amp; systems</h3>
-          <p class="tags tags-lg"><span>ROS 2</span><span>Camera integration</span><span>LiDAR</span><span>Multi-camera processing</span><span>Linux</span><span>Git</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Graphics &amp; web</h3>
-          <p class="tags tags-lg"><span>Three.js</span><span>Rapier</span><span>WebGL</span><span>Node.js</span><span>Web Workers</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>AI tooling</h3>
-          <p class="tags tags-lg"><span>Claude Code</span><span>MCP servers</span><span>Agent memory</span><span>Generative 3D / image / audio</span><span>Prompt engineering</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Platform</h3>
-          <p class="tags tags-lg"><span>Linux</span><span>Git</span><span>MySQL</span><span>Supabase</span><span>dbt</span><span>DuckDB</span></p>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Spoken</h3>
-          <p class="tags tags-lg"><span>German (B1)</span><span>English</span><span>Russian</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── EDUCATION ───────────────────────── -->
-  <section class="section" id="education">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">05</span> Education</h2>
-
-      <ul class="edu">
-        <li class="reveal">
-          <span class="edu-when">In progress</span>
-          <span class="edu-what"><strong>M.Sc. Artificial Intelligence</strong><br>Johannes Kepler University, Linz</span>
-        </li>
-        <li class="reveal">
-          <span class="edu-when">Completed 2026</span>
-          <span class="edu-what"><strong>B.Sc. Artificial Intelligence</strong><br>Johannes Kepler University, Linz</span>
-        </li>
-        <li class="reveal">
-          <span class="edu-when">Feb — Jun 2026</span>
-          <span class="edu-what"><strong>Computer Science</strong> <span class="chip">Exchange studies</span><br>Hanyang University, Seoul</span>
-        </li>
-        <li class="reveal">
-          <span class="edu-when">—</span>
-          <span class="edu-what"><strong>B.Sc. Information Security</strong><br>MIREA — Russian Technological University</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── CONTACT ───────────────────────── -->
-  <section class="section section-contact" id="contact">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">06</span> Get in touch</h2>
-      <p class="contact-lede reveal">
-        I’m pursuing an M.Sc. in Artificial Intelligence at JKU and building perception systems with JKU Racing. Open to computer vision, applied ML, robotics, and AI engineering roles across Austria, Germany, and the EU; open to relocation.
-      </p>
-      <a class="mailto reveal" href="mailto:frankcastle689@gmail.com">frankcastle689@gmail.com</a>
-      <ul class="hero-links reveal">
-        <li><a href="https://github.com/TimDev-r">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/timibragimov/">LinkedIn</a></li>
-        <li><a href="assets/timur-ibragimov-cv.pdf">Résumé (PDF)</a></li>
-      </ul>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <span>© <span id="year">2026</span> Timur Ibragimov</span>
-    <span class="foot-meta">Built by hand · Hosted on GitHub Pages</span>
-  </div>
-</footer>
-
-<script src="assets/main.js?v=20261212"></script>
-<script src="assets/demo.js?v=20261212"></script>
+  <footer><span>© <span id="year">2026</span> Timur Ibragimov</span><span>Made with curiosity <b>✳</b> Linz, Austria</span></footer>
+  <script src="assets/main.js?v=20261213d"></script>
+  <script src="assets/demo.js?v=20261213d"></script>
 </body>
 </html>

@@ -117,26 +117,35 @@ b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(
 gl.bindVertexArray(null);
 
 // ---------- load ----------
-let meta, ab;
+// <name>.gsz: gzip of "GSZ1", u32 n, f32 lo[3], hi[3], slo, shi, then columns u16 pos[3n], u8 logscale[3n], u8 rgba[4n], u8 quat wxyz[4n]
+const MAP = new URLSearchParams(location.search).get('m') || 'hallway';
+let meta, ab, gzBytes = 0;
 try {
-  const [rm, rs] = await Promise.all([fetch('first-map.json'), fetch('first-map.splat')]);
+  const [rm, rs] = await Promise.all([fetch(MAP + '.json'), fetch(MAP + '.gsz')]);
   if (!rm.ok || !rs.ok) throw new Error('HTTP ' + (rm.ok ? rs.status : rm.status));
-  meta = await rm.json(); ab = await rs.arrayBuffer();
+  meta = await rm.json();
+  const gz = await rs.arrayBuffer(); gzBytes = gz.byteLength;
+  const head = new Uint8Array(gz, 0, 2);
+  ab = head[0] === 0x1f && head[1] === 0x8b    // the server may already have undone the gzip
+    ? await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : gz;
+  if (new TextDecoder().decode(new Uint8Array(ab, 0, 4)) !== 'GSZ1') throw new Error('not a GSZ1 file');
 } catch (e) { loading.textContent = 'Could not load the map (' + e.message + ')'; return; }
-const n = ab.byteLength / 32 | 0, f32 = new Float32Array(ab), u8 = new Uint8Array(ab);
-const pos = new Float32Array(n * 3), colr = new Uint8Array(n * 4), cova = new Float32Array(n * 3), covb = new Float32Array(n * 3);
-for (let i = 0; i < n; i++) {     // 32 bytes: xyz f32, scale f32 x3, rgba u8, quaternion u8 (wxyz)
-  const o = i * 8; pos[i*3] = f32[o]; pos[i*3+1] = f32[o+1]; pos[i*3+2] = f32[o+2];
-  const sx = f32[o+3], sy = f32[o+4], sz = f32[o+5];
-  for (let k = 0; k < 4; k++) colr[i*4+k] = u8[i*32+24+k];
-  let w = (u8[i*32+28] - 128) / 128, x = (u8[i*32+29] - 128) / 128, y = (u8[i*32+30] - 128) / 128, z = (u8[i*32+31] - 128) / 128;
+const hd = new DataView(ab), n = hd.getUint32(4, true), hf = new Float32Array(ab.slice(8, 40));
+const lo = [hf[0], hf[1], hf[2]], ext = [hf[3] - hf[0], hf[4] - hf[1], hf[5] - hf[2]], slo = hf[6], sst = (hf[7] - hf[6]) / 255;
+const qP = new Uint16Array(ab, 40, n * 3), qS = new Uint8Array(ab, 40 + n * 6, n * 3);
+const colr = new Uint8Array(ab, 40 + n * 9, n * 4), qQ = new Uint8Array(ab, 40 + n * 13, n * 4);
+const pos = new Float32Array(n * 3), cova = new Float32Array(n * 3), covb = new Float32Array(n * 3);
+for (let i = 0; i < n; i++) {
+  for (let k = 0; k < 3; k++) pos[i*3+k] = lo[k] + qP[i*3+k] / 65535 * ext[k];
+  const sx = Math.exp(slo + qS[i*3] * sst), sy = Math.exp(slo + qS[i*3+1] * sst), sz = Math.exp(slo + qS[i*3+2] * sst);
+  let w = (qQ[i*4] - 127.5) / 127.5, x = (qQ[i*4+1] - 127.5) / 127.5, y = (qQ[i*4+2] - 127.5) / 127.5, z = (qQ[i*4+3] - 127.5) / 127.5;
   const L = Math.hypot(w, x, y, z) || 1; w /= L; x /= L; y /= L; z /= L;
   const R = [1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y), 2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x), 2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)];
   const M = [R[0]*sx, R[1]*sy, R[2]*sz, R[3]*sx, R[4]*sy, R[5]*sz, R[6]*sx, R[7]*sy, R[8]*sz];
   cova[i*3] = M[0]*M[0]+M[1]*M[1]+M[2]*M[2]; cova[i*3+1] = M[0]*M[3]+M[1]*M[4]+M[2]*M[5]; cova[i*3+2] = M[0]*M[6]+M[1]*M[7]+M[2]*M[8];
   covb[i*3] = M[3]*M[3]+M[4]*M[4]+M[5]*M[5]; covb[i*3+1] = M[3]*M[6]+M[4]*M[7]+M[5]*M[8]; covb[i*3+2] = M[6]*M[6]+M[7]*M[7]+M[8]*M[8];
 }
-document.getElementById('meta').textContent = n.toLocaleString() + ' Gaussians · ' + (ab.byteLength / 1e6).toFixed(1) + ' MB';
+document.getElementById('meta').textContent = n.toLocaleString() + ' Gaussians · ' + (gzBytes / 1e6).toFixed(1) + ' MB';
 loading.remove();
 
 // ---------- depth sort (16-bit counting sort along the view direction) ----------
