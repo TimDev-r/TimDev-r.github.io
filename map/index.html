@@ -6,6 +6,7 @@
 <title>First realistic 3D map — Timur Ibragimov</title>
 <meta name="description" content="A photo-realistic 3D Gaussian splat reconstructed from a phone recording, rendered live in your browser with WebGL2.">
 <meta name="theme-color" content="#0a0c0f">
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
 <style>
   :root { --bg:#0a0c0f; --surface:#12161c; --line:#222a34; --text:#e7edf4; --text-2:#a6b2c0; --text-3:#6f7d8c; --accent:#5ee6c0;
           --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -34,6 +35,9 @@
   .panel > p:first-of-type { padding-right:14px; }
   .x { position:absolute; top:6px; right:8px; background:none; border:none; color:var(--text-3); padding:4px 6px; font-size:1rem; }
   .loading { position:fixed; inset:0; display:grid; place-items:center; font-family:var(--mono); font-size:.85rem; color:var(--text-3); pointer-events:none; }
+  html.embed, html.embed body { background:#090c10; }
+  html.embed .bar, html.embed .panel { display:none !important; }
+  html.embed canvas { cursor:grab; }
   @media (max-width:600px) { .meta { display:none; } .panel { right:max(18px, env(safe-area-inset-right)); max-width:none; } }
 </style>
 </head>
@@ -49,9 +53,9 @@
 
 <aside class="panel" id="panel">
   <button class="x" id="close" aria-label="Hide info">×</button>
-  <p><strong>A real place, rebuilt as 3D Gaussians.</strong> Recorded with a single moving camera, tracked into a live voxel map, then
-     refined with COLMAP and trained into a Gaussian splat with OpenSplat. Part of my JKU Racing work on synthetic data for
-     Formula Student autonomous driving.</p>
+  <p><strong>A real place, rebuilt as 3D Gaussians.</strong> One walk down a hallway with a single camera: the 220 sharpest
+     frames were placed by COLMAP (structure from motion, 0.75 px error) and trained into a Gaussian splat with OpenSplat.
+     Part of my JKU Racing work on synthetic data for Formula Student autonomous driving.</p>
   <div class="btns">
     <button id="camView">Camera view</button>
     <button id="fly">Fly the path</button>

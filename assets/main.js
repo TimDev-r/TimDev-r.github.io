@@ -22,4 +22,21 @@
       });
     });
   });
+  var ragCases={
+    '2026':{effective:'In force from 1 Jul 2026',amount:'€4,476',citation:'IT-KV 2026 · § 15 · p. 26 ↗'},
+    '2025':{effective:'In force from 1 Jul 2025',amount:'€4,350',citation:'IT-KV 2025 · § 15 · p. 26 ↗'}
+  };
+  document.querySelectorAll('[data-rag-year]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var selected=button.getAttribute('data-rag-year'), result=ragCases[selected];
+      document.querySelectorAll('[data-rag-year]').forEach(function(tab){
+        var active=tab===button;
+        tab.classList.toggle('is-active',active);
+        tab.setAttribute('aria-pressed',String(active));
+      });
+      document.getElementById('rag-effective').textContent=result.effective;
+      document.getElementById('rag-amount').innerHTML=result.amount+' <small>gross / month</small>';
+      document.getElementById('rag-citation').textContent=result.citation;
+    });
+  });
 })();

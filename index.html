@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261213d">
+  <link rel="stylesheet" href="assets/style.css?v=20261213e">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,18 +42,18 @@
         <span class="art-label label-one">SENSE <b>01</b></span><span class="art-label label-two">MODEL <b>02</b></span><span class="art-label label-three">SHIP <b>03</b></span>
         <span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><span class="art-coordinate">48.3069° N<br>14.2858° E</span>
       </div>
-      <div class="proof-strip"><div><b>200×</b><span>vision pipeline speed-up</span></div><div><b>30+</b><span>3D games shipped</span></div><div><b>8</b><span>engineers led at Roam</span></div><div><b>3</b><span>roles, 3 live demos</span></div></div>
+      <div class="proof-strip"><div><b>200×</b><span>vision pipeline speed-up</span></div><div><b>30+</b><span>3D games shipped</span></div><div><b>8</b><span>engineers led at Roam</span></div><div><b>4</b><span>featured projects</span></div></div>
     </section>
 
     <section class="work-section" id="experience">
-      <div class="section-heading"><div><p class="eyebrow">Selected experience</p><h2>Built, tested, shipped.</h2></div><span class="section-index">01 — 03</span></div>
+      <div class="section-heading"><div><p class="eyebrow">Selected experience</p><h2>Built, tested, shipped.</h2></div><span class="section-index">01 — 04</span></div>
       <div class="experience-grid">
         <article class="experience-card jku-card">
           <div class="card-heading"><span class="card-index">01 / PERCEPTION</span><span class="live-tag"><i></i> CURRENT</span></div>
           <h3>Giving a race car<br>a sense of the track.</h3>
           <p class="role">Perception Department Lead <span>·</span> JKU Racing</p>
           <p class="summary">YOLO cone detection, camera and LiDAR integration, and ROS 2 perception for an autonomous Formula Student car.</p>
-          <div class="map-viewer"><iframe src="map/index.html?m=hallway" title="Interactive photorealistic 3D hallway map from JKU Racing work" loading="lazy" allow="fullscreen"></iframe><a class="map-open" href="map/index.html?m=hallway" target="_blank" rel="noopener">Open full view ↗</a></div>
+          <div class="map-viewer"><iframe src="map/index.html?m=hallway&amp;embed=1" title="Photorealistic Gaussian-splat hallway preview from JKU Racing work" loading="lazy" allow="fullscreen"></iframe><a class="map-open" href="map/index.html?m=hallway" target="_blank" rel="noopener">Open full view ↗</a></div>
           <p class="demo-caption">New hallway scan · photorealistic Gaussian-splat map in progress</p>
           <div class="card-foot"><span>Oct 2025 — Present</span><a href="map/index.html?m=hallway">Explore 3D mapping work ↗</a></div>
         </article>
@@ -71,9 +71,24 @@
           <div class="card-foot"><span>Jul 2026 — Nov 2026</span><a href="https://www.roam.lol/">About Roam ↗</a></div>
         </article>
 
+        <article class="experience-card rag-card">
+          <div class="card-heading"><span class="card-index">03 / RETRIEVAL</span><span class="impact-tag">RAG · 0.92 @ 5</span></div>
+          <h3>The right answer.<br>From the right year.</h3>
+          <p class="role">AI / RAG Project <span>·</span> AT-KV Assistant</p>
+          <p class="summary">A date-aware assistant for Austrian collective agreements, built to distinguish near-identical yearly versions and cite the source paragraph.</p>
+          <div class="interactive rag-demo" aria-label="Interactive example of version-aware retrieval">
+            <div class="demo-topline"><span>AT-KV ASSISTANT <b>VERSION-AWARE RETRIEVAL</b></span><span class="rag-live"><i></i> RECORDED ANSWER</span></div>
+            <p class="rag-query">“Wie hoch ist das Mindestgrundgehalt für ST1 Erfahrungsstufe?”</p>
+            <div class="rag-year-switch" role="group" aria-label="Choose the agreement year"><button class="is-active" type="button" data-rag-year="2026" aria-pressed="true">IN FORCE · 2026</button><button type="button" data-rag-year="2025" aria-pressed="false">IN FORCE · 2025</button></div>
+            <div class="rag-answer"><span class="rag-effective" id="rag-effective">Agreement in force from 1 Jul 2026</span><strong id="rag-amount">€4,476 <small>gross / month</small></strong><a id="rag-citation" href="atkv-demo.html">IT-KV 2026 · § 15 · p. 26 ↗</a></div>
+            <div class="rag-foot"><span>Version filter before ranking</span><span>retrieval@5 <b>0.92</b></span></div>
+          </div>
+          <div class="card-foot"><span>Personal RAG project</span><a href="atkv-demo.html">Replay + evaluation ↗</a></div>
+        </article>
+
         <article class="experience-card infineon-card">
           <div class="experience-info">
-            <div class="card-heading"><span class="card-index">03 / COMPUTER VISION</span><span class="impact-tag">CUDA · REAL TIME</span></div>
+            <div class="card-heading"><span class="card-index">04 / COMPUTER VISION</span><span class="impact-tag">CUDA · REAL TIME</span></div>
             <h3>More cameras.<br>One clear picture.</h3>
             <p class="role">AI Computer Vision Engineer <span>·</span> Infineon</p>
             <p class="summary">Built and optimized a computer-vision framework; accelerated its processing pipeline by 200× and developed CUDA multi-camera processing.</p>
@@ -81,7 +96,7 @@
             <div class="card-foot"><span>Jun 2023 — Sep 2025</span><a href="https://github.com/TimDev-r/realsense-multicam-detection" target="_blank" rel="noopener">Project source ↗</a></div>
           </div>
           <div class="interactive camera-demo">
-            <div class="demo-topline"><span>LIVE VISION LAB <b>INTERACTIVE SIMULATIONS</b></span><span class="pipeline-status"><i></i> <b>2 MODES</b></span></div>
+            <div class="demo-topline"><span>MULTI-CAMERA VISION LAB <b>SYNTHETIC CAMERA FRAMES</b></span><span class="pipeline-status"><i></i> <b>2 MODES</b></span></div>
             <div class="viz-tabs" role="tablist" aria-label="Computer vision demonstrations"><button type="button" class="viz-tab is-active" role="tab" aria-selected="true" aria-controls="stereo-panel" data-viz-tab="stereo">Multi-camera matching</button><button type="button" class="viz-tab" role="tab" aria-selected="false" aria-controls="depth-panel" data-viz-tab="depth">Depth signature</button></div>
             <div class="viz-panel is-active" id="stereo-panel" role="tabpanel">
               <p class="viz-kicker">RealSense Multi-Camera Detection <a href="https://github.com/TimDev-r/realsense-multicam-detection" target="_blank" rel="noopener">source ↗</a></p>
@@ -91,7 +106,7 @@
                 <div class="demo-controls"><label for="st-baseline">Camera gap</label><input type="range" id="st-baseline" min="0" max="1.5" step="0.01" value="1.00"><output id="st-baseline-val">1.00 m</output></div>
                 <div class="demo-controls"><label for="st-noise">Sensor error</label><input type="range" id="st-noise" min="0" max="0.2" step="0.005" value="0.01"><output id="st-noise-val">10 mm</output></div>
                 <div class="stereo-out"><div class="stereo-row"><span>Camera 1</span><code id="st-p1">—</code></div><div class="stereo-row"><span>Camera 2</span><code id="st-p2">—</code></div><div class="stereo-row stereo-dist"><span>Same world position?</span><code id="st-d">—</code></div><p class="stereo-verdict" id="st-verdict">—</p></div>
-                <p class="viz-explainer">Simulated camera feeds sit above the world-space view. Drag the person below; watch the two local detections collapse into one global track after calibration.</p>
+                <p class="viz-explainer">Generated warehouse views are illustrative demo data, not Infineon footage. Drag the target below; compare local detections with the calibrated global track.</p>
               </div>
             </div>
             <div class="viz-panel" id="depth-panel" role="tabpanel" hidden>
@@ -125,7 +140,7 @@
   </main>
 
   <footer><span>© <span id="year">2026</span> Timur Ibragimov</span><span>Made with curiosity <b>✳</b> Linz, Austria</span></footer>
-  <script src="assets/main.js?v=20261213d"></script>
-  <script src="assets/demo.js?v=20261213d"></script>
+  <script src="assets/main.js?v=20261213e"></script>
+  <script src="assets/demo.js?v=20261213e"></script>
 </body>
 </html>

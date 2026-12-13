@@ -595,6 +595,9 @@
   var baseOut = root.querySelector('#st-baseline-val');
   var noiseIn = root.querySelector('#st-noise');
   var noiseOut = root.querySelector('#st-noise-val');
+  var cameraPhoto = new Image();
+  cameraPhoto.src = 'assets/infineon-simulated-warehouse.jpg';
+  cameraPhoto.onload = function () { render(); };
   var segBtns = root.querySelectorAll('.seg-btn');
   var p1El = root.querySelector('#st-p1');
   var p2El = root.querySelector('#st-p2');
@@ -605,7 +608,7 @@
   // Z_MIN sits below zero so the camera glyphs and their labels have room
   // under the z = 0 line instead of being clipped by the canvas edge.
   var X_MIN = -1.6, X_MAX = 2.6, Z_MIN = -0.8, Z_MAX = 6.5;
-  var MAP_TOP = 132;
+  var MAP_TOP = 184;
 
   var hasHover = window.matchMedia('(hover: hover)').matches;
 
@@ -797,8 +800,8 @@
     }
   }
 
-  // Two simulated CCTV frames make the same detections visible before the
-  // lower panel explains how their coordinates are reconciled.
+  // Generated warehouse views provide realistic illustrative backgrounds for
+  // the detections. They are explicitly labelled as synthetic demo data.
   function drawCameraFeed(x, y, w, h, cameraNo, camX, active, person, matched) {
     var accent = cameraNo === 1 ? '#6fe3c3' : '#ffb36b';
     var ix = x + 1, iy = y + 1, iw = w - 2, ih = h - 2;
@@ -809,99 +812,48 @@
     roundRect(ctx, ix, iy, iw, ih, 6); ctx.clip();
 
     var topH = 19, sceneY = iy + topH, sceneH = ih - topH;
-    var bg = ctx.createLinearGradient(0, sceneY, 0, sceneY + sceneH);
-    bg.addColorStop(0, '#303840'); bg.addColorStop(.42, '#232a30'); bg.addColorStop(1, '#161b20');
-    ctx.fillStyle = bg; ctx.fillRect(ix, sceneY, iw, sceneH);
-
-    // A compact warehouse aisle: ceiling beams, side racks and a receding floor.
-    var horizon = sceneY + sceneH * .34, cx = ix + iw * .5, bottom = sceneY + sceneH;
-    ctx.fillStyle = '#252c32';
-    ctx.beginPath(); ctx.moveTo(ix, sceneY); ctx.lineTo(ix + iw, sceneY); ctx.lineTo(ix + iw * .64, horizon); ctx.lineTo(ix + iw * .36, horizon); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#171d22';
-    ctx.beginPath(); ctx.moveTo(ix, sceneY); ctx.lineTo(ix + iw * .36, horizon); ctx.lineTo(ix + iw * .36, bottom); ctx.lineTo(ix, bottom); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(ix + iw, sceneY); ctx.lineTo(ix + iw * .64, horizon); ctx.lineTo(ix + iw * .64, bottom); ctx.lineTo(ix + iw, bottom); ctx.closePath(); ctx.fill();
-    var floor = ctx.createLinearGradient(0, horizon, 0, bottom);
-    floor.addColorStop(0, '#363b3d'); floor.addColorStop(1, '#1b2022');
-    ctx.fillStyle = floor;
-    ctx.beginPath(); ctx.moveTo(ix + iw * .36, horizon); ctx.lineTo(ix + iw * .64, horizon); ctx.lineTo(ix + iw, bottom); ctx.lineTo(ix, bottom); ctx.closePath(); ctx.fill();
-
-    // Vanishing-point seams and overhead lights add depth without pretending to be captured footage.
-    ctx.strokeStyle = 'rgba(190,205,211,.13)'; ctx.lineWidth = 1;
-    for (var k = 0; k < 5; k++) {
-      var u = k / 4;
-      ctx.beginPath(); ctx.moveTo(cx + (u - .5) * iw * .08, horizon); ctx.lineTo(ix + u * iw, bottom); ctx.stroke();
-    }
-    for (var r = 0; r < 4; r++) {
-      var yy = horizon + Math.pow((r + 1) / 4, 1.8) * (bottom - horizon);
-      ctx.strokeStyle = 'rgba(205,216,218,.08)'; ctx.beginPath(); ctx.moveTo(ix + iw * .2, yy); ctx.lineTo(ix + iw * .8, yy); ctx.stroke();
-    }
-    for (var side = 0; side < 2; side++) {
-      var sign = side ? 1 : -1;
-      for (var shelf = 0; shelf < 4; shelf++) {
-        var depth = shelf / 4, nearX = cx + sign * (iw * (.17 + depth * .3)), farX = cx + sign * iw * .34;
-        var shelfY = horizon + depth * (bottom - horizon) * .68;
-        ctx.strokeStyle = 'rgba(177,190,195,.23)'; ctx.lineWidth = Math.max(.6, depth * 1.25);
-        ctx.beginPath(); ctx.moveTo(farX, horizon + 4); ctx.lineTo(nearX, shelfY); ctx.lineTo(cx + sign * iw * .39, shelfY + 2 + depth * 6); ctx.stroke();
-        ctx.strokeStyle = 'rgba(198,166,115,.33)';
-        for (var box = 0; box < 2; box++) {
-          var bx = farX + (nearX - farX) * (.35 + box * .38), by = horizon + (shelfY - horizon) * (.35 + box * .38);
-          ctx.fillStyle = box ? '#53483b' : '#625342';
-          ctx.fillRect(bx, by - 3 - depth * 3, 5 + depth * 8, 4 + depth * 4);
-        }
-      }
-    }
-    // Fluorescent panels recede toward the vanishing point.
-    for (var light = 0; light < 3; light++) {
-      var ly = sceneY + 8 + light * light * 3.2, lw = iw * (.2 - light * .045);
-      ctx.fillStyle = 'rgba(222,235,238,' + (.18 - light * .035) + ')';
-      ctx.fillRect(cx - lw / 2, ly, lw, Math.max(1, 2 - light * .3));
+    ctx.fillStyle = '#20262a'; ctx.fillRect(ix, sceneY, iw, sceneH);
+    if (cameraPhoto.complete && cameraPhoto.naturalWidth) {
+      var sourceW = cameraPhoto.naturalWidth / 2;
+      var cropH = Math.min(cameraPhoto.naturalHeight, sourceW * sceneH / iw);
+      var sourceY = (cameraNo === 1 ? .46 : .49) * cameraPhoto.naturalHeight - cropH / 2;
+      sourceY = Math.max(0, Math.min(cameraPhoto.naturalHeight - cropH, sourceY));
+      ctx.drawImage(cameraPhoto, (cameraNo - 1) * sourceW, sourceY, sourceW, cropH, ix, sceneY, iw, sceneH);
+      ctx.fillStyle = 'rgba(5,10,14,.12)'; ctx.fillRect(ix, sceneY, iw, sceneH);
     }
 
     if (active && person) {
-      var angle = Math.atan2(state.sx - camX, Math.max(.2, state.sz));
-      var u = Math.max(-1.25, Math.min(1.25, angle / (HFOV / 2)));
-      var px = cx + u * iw * .29;
-      var size = Math.max(16, Math.min(48, sceneH * 1.18 / (state.sz + .65)));
-      var baseY = sceneY + sceneH * (.93 - .36 * state.sz / (state.sz + 5.5));
-      var headR = Math.max(3, size * .105), bodyW = size * .25, bodyH = size * .38;
-      var headY = baseY - size * .9, shoulderY = headY + headR * 2.2;
-
-      // Ground shadow and a person silhouette with a small walk-cycle sway.
-      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(px, baseY + 1, bodyW * 1.3, size * .07, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#c9d1d2'; ctx.beginPath(); ctx.arc(px, headY, headR, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#526570'; roundRect(ctx, px - bodyW / 2, shoulderY, bodyW, bodyH, Math.max(2, bodyW * .25)); ctx.fill();
-      ctx.strokeStyle = '#9daeb2'; ctx.lineWidth = Math.max(2, size * .07); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(px - bodyW * .35, shoulderY + 4); ctx.lineTo(px - bodyW * .63, shoulderY + bodyH * .76); ctx.moveTo(px + bodyW * .35, shoulderY + 4); ctx.lineTo(px + bodyW * .63, shoulderY + bodyH * .76); ctx.stroke();
-      ctx.strokeStyle = '#87969a'; ctx.lineWidth = Math.max(2, size * .075);
-      ctx.beginPath(); ctx.moveTo(px - bodyW * .2, shoulderY + bodyH); ctx.lineTo(px - bodyW * .28, baseY); ctx.moveTo(px + bodyW * .2, shoulderY + bodyH); ctx.lineTo(px + bodyW * .3, baseY); ctx.stroke();
-
-      // Detection box, confidence badge, and corner guides.
-      var bw = size * .82, bh = size * 1.12, bx = px - bw / 2, by = baseY - bh;
+      var sx = cameraNo === 1 ? .77 : .23;
+      sx += (state.sx - .5) * (cameraNo === 1 ? .30 : -.30);
+      sx = Math.max(.12, Math.min(.88, sx));
+      var px = ix + sx * iw;
+      var scale = Math.max(.48, Math.min(1.14, 3.2 / Math.max(1, state.sz)));
+      var size = sceneH * .72 * scale;
+      var baseY = sceneY + sceneH * ((cameraNo === 1 ? .84 : .90) - (state.sz - 3.2) * .018);
+      var bw = size * .52, bh = size * .94, bx = px - bw / 2, by = baseY - bh;
       ctx.fillStyle = cameraNo === 1 ? 'rgba(111,227,195,.07)' : 'rgba(255,179,107,.07)';
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeStyle = accent; ctx.lineWidth = 1.25;
-      var corner = Math.max(4, size * .18);
+      var corner = Math.max(4, size * .16);
       [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(function(c){ctx.beginPath();ctx.moveTo(c[0],c[1]+c[3]*corner);ctx.lineTo(c[0],c[1]);ctx.lineTo(c[0]+c[2]*corner,c[1]);ctx.stroke()});
-      var badge = state.calib ? 'GLOBAL ID 01  ·  0.96' : 'LOCAL ID 0' + cameraNo + '  ·  0.96';
+      var badge = state.calib ? 'PERSON · GLOBAL ID 01' : 'PERSON · CAMERA 0' + cameraNo;
       ctx.font = '7px ui-monospace, monospace'; var badgeW = ctx.measureText(badge).width + 8;
-      ctx.fillStyle = accent; roundRect(ctx, bx, by - 11, badgeW, 10, 2); ctx.fill();
-      ctx.fillStyle = '#0d1316'; ctx.fillText(badge, bx + 4, by - 3.6);
-      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(px, baseY - bh * .48, 2, 0, Math.PI * 2); ctx.fill();
+      var labelX = Math.max(ix + 2, Math.min(ix + iw - badgeW - 2, bx));
+      ctx.fillStyle = accent; roundRect(ctx, labelX, Math.max(sceneY + 2, by - 12), badgeW, 10, 2); ctx.fill();
+      ctx.fillStyle = '#101419'; ctx.fillText(badge, labelX + 4, Math.max(sceneY + 9, by - 4.5));
     } else {
+      var cx = ix + iw * .5, horizon = sceneY + sceneH * .44;
       ctx.fillStyle = 'rgba(12,15,18,.74)'; roundRect(ctx, cx - 52, horizon + 9, 104, 22, 5); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.stroke();
       ctx.fillStyle = '#b7c1c6'; ctx.font = '8px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillText('TARGET OUT OF VIEW', cx, horizon + 23); ctx.textAlign = 'left';
     }
 
-    // Soft scanlines keep the feed treatment tactile but preserve legibility.
-    ctx.fillStyle = 'rgba(0,0,0,.08)';
-    for (var scan = sceneY + 2; scan < sceneY + sceneH; scan += 4) ctx.fillRect(ix, scan, iw, 1);
     ctx.restore();
 
     ctx.fillStyle = '#0e1318'; ctx.fillRect(ix, iy, iw, topH);
     ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(ix + 9, iy + 9.5, 2.4, 0, Math.PI * 2); ctx.fill();
     ctx.font = '8px ui-monospace, monospace'; ctx.fillStyle = '#e2e8e9';
-    ctx.fillText('CAM 0' + cameraNo + '  ·  SIM FEED', ix + 16, iy + 12);
+    ctx.fillText('CAM 0' + cameraNo + '  ·  SYNTHETIC', ix + 16, iy + 12);
     ctx.textAlign = 'right'; ctx.fillStyle = active ? accent : '#89939a';
     ctx.fillText(active ? (matched ? 'GLOBAL TRACK 01' : 'LOCAL DETECTION') : 'NO TARGET', ix + iw - 8, iy + 12);
     ctx.textAlign = 'left';
@@ -1166,7 +1118,7 @@
     var rect = view.getBoundingClientRect();
     view.width = Math.round(rect.width);
     view.height = Math.round(rect.height);
-    MAP_TOP = Math.max(84, Math.min(132, view.height * 0.31));
+    MAP_TOP = Math.max(112, Math.min(196, view.height * 0.44));
     render();
   }
   window.addEventListener('resize', resize);

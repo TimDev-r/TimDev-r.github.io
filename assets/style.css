@@ -55,7 +55,8 @@
 
 /* Give the Infineon case study the room its camera visualization needs. */
 .experience-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-.jku-card,.roam-card{grid-column:span 3}
+.jku-card,.roam-card,.rag-card{grid-column:span 2}
+.rag-card{--accent:var(--purple)}
 .infineon-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(230px,.68fr) minmax(0,1.32fr);align-items:start;gap:26px;padding:22px;background:radial-gradient(ellipse at 83% 18%,#77d9ff0e,transparent 42%),linear-gradient(145deg,#ffffff08,transparent 46%),var(--panel)}
 .infineon-card .experience-info{min-width:0}
 .infineon-card .card-heading{margin-bottom:28px}
@@ -85,5 +86,22 @@
 .infineon-card .legacy-demo .stereo-dist{margin-top:6px;padding-top:7px}
 .infineon-card .legacy-demo .stereo-verdict{font-size:.58rem;margin-top:8px;padding:8px 10px}
 .infineon-card .viz-explainer{padding:4px 2px 0;font-size:.57rem;line-height:1.55}
-@media(max-width:980px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jku-card,.roam-card{grid-column:span 1}.infineon-card{grid-column:1/-1;grid-template-columns:minmax(190px,.62fr) minmax(0,1.38fr);gap:18px;padding:17px}}
-@media(max-width:680px){.experience-grid{grid-template-columns:1fr}.jku-card,.roam-card,.infineon-card{grid-column:1}.infineon-card{display:block;padding:15px}.infineon-card .camera-demo{margin-top:18px}.infineon-card .infineon-stat{margin-top:17px}.infineon-card .experience-info .card-foot{margin-top:13px}}
+.infineon-card .stereo-view{aspect-ratio:1.75/1}
+.rag-card .rag-demo{padding-bottom:10px;border-color:#c3a5ff2c;background:linear-gradient(145deg,#161321,#101116 55%)}
+.rag-card .demo-topline b{color:#c3a5ff}
+.rag-live{display:flex;align-items:center;gap:5px;color:#c3a5ff;font:.5rem var(--mono);white-space:nowrap}
+.rag-live i{width:5px;height:5px;border-radius:50%;background:#c3a5ff;box-shadow:0 0 7px #c3a5ff;display:inline-block}
+.rag-query{margin:11px 11px 8px;padding:9px 10px;border:1px solid #ffffff12;border-radius:7px;background:#ffffff05;color:#e8e4ef;font-size:.68rem;line-height:1.45}
+.rag-year-switch{display:flex;gap:5px;padding:0 10px 9px}
+.rag-year-switch button{flex:1;min-width:0;padding:7px 4px;border:1px solid #ffffff18;border-radius:6px;background:#ffffff04;color:var(--quiet);font:.52rem var(--mono);cursor:pointer}
+.rag-year-switch button.is-active{border-color:#c3a5ff66;background:#c3a5ff15;color:#d9c8ff}
+.rag-answer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;margin:0 10px;padding:10px;border:1px solid #c3a5ff28;border-radius:7px;background:#c3a5ff08}
+.rag-effective{grid-column:1/-1;font:.49rem var(--mono);color:#c3a5ff}
+.rag-answer strong{font:500 1.15rem/1.1 var(--mono);letter-spacing:-.05em;color:#e8e2ff}
+.rag-answer strong small{font:.5rem var(--mono);letter-spacing:0;color:var(--muted)}
+.rag-answer a{font:.49rem var(--mono);color:#c3a5ff;text-decoration:none}
+.rag-answer a:hover{text-decoration:underline}
+.rag-foot{display:flex;justify-content:space-between;gap:7px;margin:9px 11px 0;color:var(--quiet);font:.47rem var(--mono)}
+.rag-foot b{color:#d8c6ff;font-weight:500}
+@media(max-width:980px){.experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jku-card,.roam-card,.rag-card{grid-column:span 1}.infineon-card{grid-column:1/-1;grid-template-columns:minmax(190px,.62fr) minmax(0,1.38fr);gap:18px;padding:17px}}
+@media(max-width:680px){.experience-grid{grid-template-columns:1fr}.jku-card,.roam-card,.rag-card,.infineon-card{grid-column:1}.infineon-card{display:block;padding:15px}.infineon-card .camera-demo{margin-top:18px}.infineon-card .infineon-stat{margin-top:17px}.infineon-card .experience-info .card-foot{margin-top:13px}.infineon-card .stereo-view{aspect-ratio:1.25/1}}
