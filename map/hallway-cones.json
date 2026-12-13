@@ -1,0 +1,78 @@
+{
+ "up": [
+  0.0092,
+  -1.0,
+  0.0019
+ ],
+ "floor": -0.6368,
+ "cone_height": 0.2439,
+ "metres_per_unit": 1.3325,
+ "cones": [
+  {
+   "label": "yellow_cone",
+   "pos": [
+    1.1769,
+    0.6539,
+    3.3263
+   ],
+   "views": 150,
+   "height": 0.2397,
+   "conf": 0.875
+  },
+  {
+   "label": "blue_cone",
+   "pos": [
+    -1.0673,
+    0.6337,
+    3.5334
+   ],
+   "views": 141,
+   "height": 0.2324,
+   "conf": 0.864
+  },
+  {
+   "label": "yellow_cone",
+   "pos": [
+    0.9398,
+    0.6451,
+    -0.2299
+   ],
+   "views": 103,
+   "height": 0.2406,
+   "conf": 0.9
+  },
+  {
+   "label": "orange_cone",
+   "pos": [
+    -0.7706,
+    0.643,
+    7.0454
+   ],
+   "views": 234,
+   "height": 0.383,
+   "conf": 0.729
+  },
+  {
+   "label": "blue_cone",
+   "pos": [
+    -1.0025,
+    0.6274,
+    -0.1217
+   ],
+   "views": 98,
+   "height": 0.2409,
+   "conf": 0.9
+  },
+  {
+   "label": "orange_cone",
+   "pos": [
+    1.2656,
+    0.6612,
+    6.9132
+   ],
+   "views": 223,
+   "height": 0.3714,
+   "conf": 0.807
+  }
+ ]
+}

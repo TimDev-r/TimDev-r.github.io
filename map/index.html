@@ -60,6 +60,7 @@
     <button id="camView">Camera view</button>
     <button id="fly">Fly the path</button>
     <button id="spin">Auto-rotate</button>
+    <button id="cones" hidden>Cones</button>
   </div>
   <p class="hint">drag: orbit · right-drag / two fingers: pan · scroll / pinch: zoom</p>
 </aside>
@@ -151,6 +152,54 @@ for (let i = 0; i < n; i++) {
 }
 document.getElementById('meta').textContent = n.toLocaleString() + ' Gaussians · ' + (gzBytes / 1e6).toFixed(1) + ' MB';
 loading.remove();
+
+// ---------- cone detections (optional <name>-cones.json): YOLO boxes from every frame, cast onto the floor and merged ----------
+const CONE_RGB = { blue_cone: [0.16, 0.42, 1], yellow_cone: [1, 0.84, 0.1], orange_cone: [1, 0.45, 0.08], large_orange_cone: [1, 0.36, 0.05] };
+let coneVao = null, coneVerts = 0, showCones = false, coneProg = null, CU = {};
+try {
+  const rc = await fetch(MAP + '-cones.json');
+  if (rc.ok) {
+    const cj = await rc.json(), cu = norm(cj.up), H = cj.cone_height;
+    const a1 = norm(cross(cu, Math.abs(cu[0]) < 0.9 ? [1, 0, 0] : [0, 0, 1])), a2 = cross(cu, a1), K = 20, V = [];
+    const lightW = norm(add(mul(cu, 0.8), add(mul(a1, 0.45), mul(a2, 0.4))));
+    const cones = cj.cones.filter(c => Math.hypot(...sub(c.pos, meta.center)) < 2.5 * meta.radius);
+    const W = [0.95, 0.95, 0.95], BK = [0.12, 0.12, 0.12];
+    // colour bands from the ground up, like the real cones: stripe white on blue, black on yellow, two white on orange
+    const BANDS = { blue_cone: [[0.33, null], [0.62, W], [1, null]], yellow_cone: [[0.33, null], [0.62, BK], [1, null]],
+                    orange_cone: [[0.28, null], [0.42, W], [0.56, null], [0.7, W], [1, null]] };
+    for (const c of cones) {
+      const h = c.height || H * (c.label === 'large_orange_cone' ? 1.4 : 1), r = (c.label.includes('orange') ? 0.32 : 0.36) * h;
+      const col = CONE_RGB[c.label] || [1, 1, 1], bands = BANDS[c.label] || [[1, null]];
+      const ring = (f, t) => add(add(c.pos, mul(cu, f * h)), add(mul(a1, (1 - f) * r * Math.cos(t)), mul(a2, (1 - f) * r * Math.sin(t))));
+      let f0 = 0;
+      for (const [f1, bc] of bands) {
+        for (let k = 0; k < K; k++) {
+          const t0 = 2 * Math.PI * k / K, t1 = 2 * Math.PI * (k + 1) / K, tm = 0.5 * (t0 + t1);
+          const nrm = norm(add(add(mul(a1, Math.cos(tm)), mul(a2, Math.sin(tm))), mul(cu, r / h)));
+          const sh = 0.5 + 0.5 * Math.max(0, dot(nrm, lightW)), cc = (bc || col).map(v => v * sh);
+          const A = ring(f0, t0), B = ring(f0, t1), C = ring(f1, t1), D = ring(f1, t0);
+          V.push(...A, ...cc, 1, ...B, ...cc, 1, ...C, ...cc, 1, ...A, ...cc, 1, ...C, ...cc, 1, ...D, ...cc, 1);
+        }
+        f0 = f1;
+      }
+    }
+    coneVerts = V.length / 7;
+    const CVS = `#version 300 es
+in vec3 p; in vec4 c; uniform mat4 V, P; out vec4 vc; void main(){ vc = c; gl_Position = P * V * vec4(p, 1.); }`;
+    const CFS = `#version 300 es
+precision mediump float; in vec4 vc; out vec4 o; void main(){ o = vec4(vc.rgb * vc.a, vc.a); }`;
+    coneProg = gl.createProgram(); gl.attachShader(coneProg, sh(gl.VERTEX_SHADER, CVS)); gl.attachShader(coneProg, sh(gl.FRAGMENT_SHADER, CFS)); gl.linkProgram(coneProg);
+    CU = { V: gl.getUniformLocation(coneProg, 'V'), P: gl.getUniformLocation(coneProg, 'P') };
+    coneVao = gl.createVertexArray(); gl.bindVertexArray(coneVao);
+    const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+    let L = gl.getAttribLocation(coneProg, 'p'); gl.enableVertexAttribArray(L); gl.vertexAttribPointer(L, 3, gl.FLOAT, false, 28, 0);
+    L = gl.getAttribLocation(coneProg, 'c'); gl.enableVertexAttribArray(L); gl.vertexAttribPointer(L, 4, gl.FLOAT, false, 28, 12);
+    gl.bindVertexArray(null);
+    const btn = document.getElementById('cones'); btn.hidden = false; btn.textContent = cones.length + ' cones detected';
+    showCones = true; btn.classList.add('on');
+    btn.onclick = () => { showCones = !showCones; btn.classList.toggle('on', showCones); dirty = true; };
+  }
+} catch (e) { console.warn('cones:', e); }
 
 // ---------- depth sort (16-bit counting sort along the view direction) ----------
 const O = { P: new Float32Array(n*3), C: new Uint8Array(n*4), A: new Float32Array(n*3), B: new Float32Array(n*3) };
@@ -253,13 +302,20 @@ function frame(now) {
     dirty = false;
     const eye = eyePos(), vd = norm(sub(cam.target, eye));
     if (!lastSort || dot(vd, lastSort[0]) < 0.995 || Math.hypot(...sub(eye, lastSort[1])) > 0.03 * R0) sortUpload(vd, eye);
-    gl.viewport(0, 0, w, h); gl.clearColor(0.039, 0.047, 0.059, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.viewport(0, 0, w, h); gl.clearColor(0.039, 0.047, 0.059, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(prog);
     gl.uniformMatrix4fv(U.V, false, lookAt(eye, cam.target, UP));
     gl.uniformMatrix4fv(U.P, false, persp(fovy, w / h, 0.05, R0 * 20));
     const fy = h / 2 / Math.tan(fovy / 2); gl.uniform2f(U.foc, fy, fy); gl.uniform2f(U.vp, w, h);
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.bindVertexArray(vao); gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, n); gl.bindVertexArray(null);
+    if (coneVao && showCones) {   // drawn over the splat, like an AR overlay
+      gl.useProgram(coneProg);
+      gl.uniformMatrix4fv(CU.V, false, lookAt(eye, cam.target, UP)); gl.uniformMatrix4fv(CU.P, false, persp(fovy, w / h, 0.05, R0 * 20));
+      gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+      gl.bindVertexArray(coneVao); gl.drawArrays(gl.TRIANGLES, 0, coneVerts); gl.bindVertexArray(null);
+      gl.disable(gl.DEPTH_TEST);
+    }
   }
   requestAnimationFrame(frame);
 }
